@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "go-hybrid-4488",
-      "runId": 46122825072,
-      "attempt": 1,
-      "completedAt": "2026-11-28T07:47:51Z",
-      "sourceCommit": "1f83502fa3f374e19a0987c8e3695c50b5dc5215",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "titan-awards",
       "runId": 46123133194,
       "attempt": 1,
@@ -1438,6 +1426,20 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 46222199432,
+      "attempt": 1,
+      "completedAt": "2026-11-29T03:51:19Z",
+      "sourceCommit": "a23fe1f91b41cd46cafa004091717fb6016a3e38",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
