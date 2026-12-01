@@ -1,0 +1,28 @@
+name: Toyol — ToolGuard public benchmark
+on:
+  push:
+    branches: [toyol-toolguard-lab-20261202]
+    paths: ['.github/workflows/toyol-toolguard-public-bench.yml', 'skills/toolguard/public_bench.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned local CPU benchmark dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/toolguard"
+          "$RUNNER_TEMP/toolguard/bin/pip" install --disable-pip-version-check --no-input 'numpy==2.2.3' 'scikit-learn==1.6.1' 'pyarrow==19.0.1'
+      - name: Train on public train data and evaluate held-out test without tuning
+        run: |
+          "$RUNNER_TEMP/toolguard/bin/python" skills/toolguard/public_bench.py
+      - uses: actions/upload-artifact@ea165f8d65b6f43607fa02
+        with:
+          name: toyol-toolguard-public-benchmark
+          path: out/toolguard/
+          retention-days: 30
