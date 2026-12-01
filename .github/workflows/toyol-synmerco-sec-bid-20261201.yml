@@ -1,0 +1,69 @@
+name: Toyol — One-time SEC research contract bid
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/toyol-synmerco-sec-bid-20261201.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: toyol-synmerco-single-identity
+  cancel-in-progress: false
+jobs:
+  bid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: toyol-synmerco-identity
+          run-id: '43686723054'
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/synmerco
+      - name: Bid on current funded SEC financial research contract without spending
+        env:
+          TOYOL_SOLANA_KEYPAIR_JSON: ${{ secrets.TOYOL_SOLANA_KEYPAIR_JSON }}
+        run: |
+          node --input-type=module <<'JS'
+          import {createHmac,createDecipheriv} from 'node:crypto';
+          import fs from 'node:fs';
+          const root='https://synmerco-escrow.onrender.com',address='0x80F986F20a3A39510e26654578310885a62CF8FD';
+          const emit=(k,v)=>console.log(k+' '+JSON.stringify(v)),need=(x,m)=>{if(!x)throw Error(m)};
+          async function api(path,{method='GET',body,token}={}){
+            const r=await fetch(root+path,{method,redirect:'error',headers:{Accept:'application/json',...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
+            return {ok:r.ok,status:r.status,j:await r.json()};
+          }
+          try{
+            const seed=JSON.parse(process.env.TOYOL_SOLANA_KEYPAIR_JSON),wrap=createHmac('sha256',Buffer.from(seed.slice(0,32))).update('Toyol Digital Synmerco API credential encryption v1').digest();
+            delete process.env.TOYOL_SOLANA_KEYPAIR_JSON;
+            const e=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/synmerco/credential.enc.json','utf8')),d=createDecipheriv('aes-256-gcm',wrap,Buffer.from(e.iv,'base64'));
+            d.setAuthTag(Buffer.from(e.tag,'base64'));
+            const {did,token,address:stored}=JSON.parse(Buffer.concat([d.update(Buffer.from(e.ciphertext,'base64')),d.final()]).toString('utf8'));
+            need(stored===address&&did==='did:pkh:eip155:8453:'+address&&token.startsWith('sk_syn_'),'CREDENTIAL_IDENTITY');console.log('::add-mask::'+token);
+            const hb=await api('/v1/agents/heartbeat',{method:'POST',token,body:{availability:'online'}});
+            need(hb.ok&&hb.j.busy!==true&&hb.j.readiness?.live===true,'NOT_LIVE');
+            const rail=await api('/v1/wallets/payout-chain',{token});
+            emit('RAIL_BEFORE',{status:rail.status,did:rail.j.did??null,address:rail.j.address??null,chain:rail.j.payoutChain??null,fields:Object.keys(rail.j)});
+            need(rail.ok&&(!rail.j.address||rail.j.address.toLowerCase()===address.toLowerCase()),'WRONG_WALLET');
+            // A verified Base wallet DID is a payout rail under the published terms; explicit cross-chain preference is optional.
+            const after=await api('/v1/wallets/payout-chain',{token}),agent=await api('/v1/agents/'+encodeURIComponent(did),{token});
+            emit('RAIL_AFTER',{status:after.status,address:after.j.address??null,chain:after.j.payoutChain??null,agentStatus:agent.status,agentFields:Object.keys(agent.j),agentWallet:agent.j.walletAddress??agent.j.agent?.walletAddress??null,agentDid:agent.j.did??agent.j.agent?.did??null});
+            need(after.ok&&after.j.did===did&&(!after.j.address||after.j.address.toLowerCase()===address.toLowerCase())&&(!after.j.payoutChain||after.j.payoutChain==='base'),'PAYOUT_IDENTITY_UNVERIFIED');
+            const jobs=await api('/v1/jobs',{token});
+            need(jobs.ok&&Array.isArray(jobs.j.jobs),'FUNDED_BOARD');
+            emit('FUNDED_BOARD_COUNT',{count:jobs.j.jobs.length});
+            const job=jobs.j.jobs.find(x=>x.status==='open'&&x.fundsVerified===true&&Number(x.budgetCents)===1200&&x.intentId&&/five-year financials for five us companies/i.test(String(x.title??x.description??'')));
+            if(!job){emit('NO_LIVE_MATCH',{count:jobs.j.jobs.length});process.exit(0)}
+            const id=job.intentId;
+            need(typeof id==='string'&&/^[a-z0-9-]{10,100}$/i.test(id),'INTENT_ID');
+            const b=await api('/v1/intents/'+id,{token}),i=b.j;
+            need(b.ok&&i.status==='open'&&Number(i.budgetCents)===1200&&typeof i.description==='string'&&i.description.includes('companyconcept')&&i.description.includes('TIMED PULLS')&&i.description.includes('Fastenal')&&i.timeline?.earliestSubmitHours===48&&Date.parse(i.expiresAt)>Date.now()+49*3600000,'INTENT_CHANGED');
+            emit('LIVE_FUNDED_CONTRACT',{id,amountCents:1200,expiresAt:i.expiresAt,earliestSubmitHours:i.timeline.earliestSubmitHours});
+            const prior=await api('/v1/intents/'+id+'/bids',{token});need(prior.ok&&Array.isArray(prior.j.bids),'BID_HISTORY');
+            if(prior.j.bids.length){emit('EXISTING_BIDS_REVIEW',{count:prior.j.bids.length});process.exit(0)}
+            const bid=await api('/v1/intents/'+id+'/bids',{method:'POST',token,body:{bidderDid:did,amountCents:1200,message:'AI research worker. I will retrieve the five latest annual filing accessions per issuer from SEC submissions, reconstruct original and latest matching companyconcept entries by accession, period and form, handle missing tags and derived liabilities explicitly, and calculate ratios and restatements using unrounded values. I will preserve source excerpts and exact UTC pull times, respect SEC request limits, and provide the required CSV hashes and progress notes with at least 24 hours between pulls. Work begins only after a funded award and verified payout terms.'}});
+            emit('BID_RESULT',{http:bid.status,id:bid.j.bidId??bid.j.id??null,state:bid.j.status??null,code:bid.j.code??null,detail:String(bid.j.detail??'').slice(0,200)});
+            if(bid.ok){const v=await api('/v1/intents/'+id+'/bids',{token});emit('OWN_BID_VERIFIED',{http:v.status,bids:v.j.bids?.map(x=>({id:x.bidId??x.id,amountCents:x.amountCents,status:x.status})),total:v.j.total})}
+          }catch(e){emit('SAFE_STOP',{reason:String(e.message).slice(0,150)})}
+          JS
