@@ -94,7 +94,7 @@ def run():
     (out/"report.json").write_text(json.dumps(results,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     # Portable, non-executable model representation; this is a lab artifact, not production weights.
     portable={"schema":1,"dataset_revision":REV,"thresholds":{"linear":tl,"cascade":tc},
-              "vocabulary":vec.vocabulary_,"idf":vec.idf_.tolist(),"coef":model.coef_[0].tolist(),
+              "vocabulary":{k:int(v) for k,v in vec.vocabulary_.items()},"idf":vec.idf_.tolist(),"coef":model.coef_[0].tolist(),
               "intercept":float(model.intercept_[0]),"ngram_range":[3,5],"sublinear_tf":True,
               "normalization":"toolguard.norm then collapse whitespace"}
     (out/"model.json").write_text(json.dumps(portable,separators=(",",":")),encoding="utf-8")
