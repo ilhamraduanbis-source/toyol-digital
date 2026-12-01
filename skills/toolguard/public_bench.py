@@ -99,6 +99,15 @@ def run():
               "normalization":"toolguard.norm then collapse whitespace"}
     (out/"model.json").write_text(json.dumps(portable,separators=(",",":")),encoding="utf-8")
     results["model_json_bytes"]=(out/"model.json").stat().st_size
+    # Verify that the dependency-free customer runtime reproduces the trained classifier.
+    from cli import Model,inspect
+    exported=Model(out/"model.json")
+    runtime_scores=np.array([exported.score(t) for t in xt])
+    error=float(np.max(np.abs(runtime_scores-pt)))
+    if error>1e-9:raise ValueError("portable_runtime_probability_mismatch:"+str(error))
+    if not np.array_equal(runtime_scores<tc,pt<tc):raise ValueError("portable_runtime_decision_mismatch")
+    assert all(inspect(t,"text/plain",exported)["verdict"]!="PASS" for t in xt)
+    results["portable_runtime"]={"test_n":len(xt),"max_probability_error":error,"decision_parity":True,"review_only":True}
     (out/"report.json").write_text(json.dumps(results,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print("TOOLGUARD_PUBLIC_BENCH "+json.dumps(results,sort_keys=True))
 if __name__=="__main__":run()
