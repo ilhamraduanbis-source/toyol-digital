@@ -21,7 +21,7 @@ jobs:
       - name: Train on public train data and evaluate held-out test without tuning
         run: |
           "$RUNNER_TEMP/toolguard/bin/python" skills/toolguard/public_bench.py
-      - uses: actions/upload-artifact@ea165f8d65b6f43607fa02
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: toyol-toolguard-public-benchmark
           path: out/toolguard/
