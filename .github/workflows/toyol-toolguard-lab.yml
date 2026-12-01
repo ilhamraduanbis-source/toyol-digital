@@ -1,0 +1,20 @@
+name: Toyol — ToolGuard Lab verification
+on:
+  push:
+    branches: [toyol-toolguard-lab-20261202]
+    paths: ['skills/toolguard/**', '.github/workflows/toyol-toolguard-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and execute offline defensive unit tests and smoke benchmark
+        run: |
+          python3 -m py_compile skills/toolguard/toolguard.py
+          python3 skills/toolguard/toolguard.py --self-test --benchmark
