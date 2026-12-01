@@ -76,3 +76,5 @@ jobs:
           const prev=Number(before.j.total_earned),now=Number(after.j.total_earned);
           emit('REWARD_RECONCILIATION',{incrementUsd:Number.isFinite(prev)&&Number.isFinite(now)?now-prev:null,totalEarned:after.j.total_earned,pending:after.j.pending_earned,confirmed:after.j.confirmed_earned,paid:after.j.paid_earned,available:after.j.available_usdc,threshold:after.j.payout_threshold,walletBound:!!after.j.wallet_address||!!after.j.fluxa_agent_id,spend:0,onchainPaymentVerified:false});
           JS
+
+# One-time owner-requested immediate earning attempt, 2026-12-01 MYT; no schedule or logic change.
