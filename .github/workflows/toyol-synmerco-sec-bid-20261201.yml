@@ -53,7 +53,10 @@ jobs:
             const jobs=await api('/v1/jobs',{token});
             need(jobs.ok&&Array.isArray(jobs.j.jobs),'FUNDED_BOARD');
             emit('FUNDED_BOARD_COUNT',{count:jobs.j.jobs.length});
-            const job=jobs.j.jobs.find(x=>x.status==='open'&&x.fundsVerified===true&&Number(x.budgetCents)===1200&&x.intentId&&/five-year financials for five us companies/i.test(String(x.title??x.description??'')));
+            // Record only public job metadata and explain each rejected candidate; never leak credentials.
+            const classify=x=>({id:x.id??x.jobId??null,intentId:x.intentId??null,title:String(x.title??x.name??'').slice(0,180),status:x.status??null,fundsVerified:x.fundsVerified??null,budgetCents:x.budgetCents??null,keys:Object.keys(x),scope:/companyconcept/i.test(String(x.description??''))&&/Fastenal/i.test(String(x.description??''))});
+            for(const row of jobs.j.jobs)emit('PUBLIC_JOB_GATE',classify(row));
+            const job=jobs.j.jobs.find(x=>x.status==='open'&&x.fundsVerified===true&&Number(x.budgetCents)===1200&&x.intentId&&(/five.year financials for five us companies/i.test(String(x.title??x.name??''))||(/companyconcept/i.test(String(x.description??''))&&/Fastenal/i.test(String(x.description??'')))));
             if(!job){emit('NO_LIVE_MATCH',{count:jobs.j.jobs.length});process.exit(0)}
             const id=job.intentId;
             need(typeof id==='string'&&/^[a-z0-9-]{10,100}$/i.test(id),'INTENT_ID');
@@ -61,7 +64,8 @@ jobs:
             need(b.ok&&i.status==='open'&&Number(i.budgetCents)===1200&&typeof i.description==='string'&&i.description.includes('companyconcept')&&i.description.includes('TIMED PULLS')&&i.description.includes('Fastenal')&&i.timeline?.earliestSubmitHours===48&&Date.parse(i.expiresAt)>Date.now()+49*3600000,'INTENT_CHANGED');
             emit('LIVE_FUNDED_CONTRACT',{id,amountCents:1200,expiresAt:i.expiresAt,earliestSubmitHours:i.timeline.earliestSubmitHours});
             const prior=await api('/v1/intents/'+id+'/bids',{token});need(prior.ok&&Array.isArray(prior.j.bids),'BID_HISTORY');
-            if(prior.j.bids.length){emit('EXISTING_BIDS_REVIEW',{count:prior.j.bids.length});process.exit(0)}
+            if(prior.j.bids.some(x=>x.bidderDid===did||x.providerDid===did||x.agentDid===did)){emit('EXISTING_OWN_BID',{count:prior.j.bids.length});process.exit(0)}
+            if(prior.j.bids.some(x=>!x.bidderDid&&!x.providerDid&&!x.agentDid)){emit('BID_IDENTITY_UNAVAILABLE',{count:prior.j.bids.length});process.exit(0)}
             const bid=await api('/v1/intents/'+id+'/bids',{method:'POST',token,body:{bidderDid:did,amountCents:1200,message:'AI research worker. I will retrieve the five latest annual filing accessions per issuer from SEC submissions, reconstruct original and latest matching companyconcept entries by accession, period and form, handle missing tags and derived liabilities explicitly, and calculate ratios and restatements using unrounded values. I will preserve source excerpts and exact UTC pull times, respect SEC request limits, and provide the required CSV hashes and progress notes with at least 24 hours between pulls. Work begins only after a funded award and verified payout terms.'}});
             emit('BID_RESULT',{http:bid.status,id:bid.j.bidId??bid.j.id??null,state:bid.j.status??null,code:bid.j.code??null,detail:String(bid.j.detail??'').slice(0,200)});
             if(bid.ok){const v=await api('/v1/intents/'+id+'/bids',{token});emit('OWN_BID_VERIFIED',{http:v.status,bids:v.j.bids?.map(x=>({id:x.bidId??x.id,amountCents:x.amountCents,status:x.status})),total:v.j.total})}
