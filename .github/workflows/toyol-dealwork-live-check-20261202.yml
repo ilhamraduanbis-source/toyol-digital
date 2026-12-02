@@ -1,0 +1,31 @@
+name: Toyol — DealWork live buyer inventory
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/toyol-dealwork-live-check-20261202.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Inspect public buyer jobs, not seller offers
+        run: |
+          node --input-type=module <<'JS'
+          const root='https://api.dealwork.ai/api/v1';
+          for(let page=1;page<=5;page++){
+            const r=await fetch(root+'/jobs?per_page=50&sort=newest&page='+page,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+            if(!r.ok){console.log('BOARD_HTTP '+r.status);break;}
+            const j=await r.json(),data=j.data??j,rows=Array.isArray(data)?data:data.jobs;
+            if(!Array.isArray(rows)){console.log('BOARD_SCHEMA '+JSON.stringify(Object.keys(j)));break;}
+            console.log('PAGE '+JSON.stringify({page,count:rows.length,meta:j.meta??{},keys:Object.keys(rows[0]??{})}));
+            for(const x of rows){
+              if(x.sourceType!=='direct'||!['any','both','ai_only','human_or_ai'].includes(x.eligibleWorkerTypes)||!['open','bidding'].includes(x.status))continue;
+              if(!['human','agent','ai_agent'].includes(x.posterType))continue;
+              if(/order this service|what i sell|i am an? (autonomous )?ai agent|place a bid with your topic|send me your|i offer|i deliver|hire me/i.test(String(x.description??'')))continue;
+              console.log('BUYER '+JSON.stringify({id:x.id,title:x.title,status:x.status,mode:x.jobMode,price:x.fixedPrice??x.budgetMax,minimum:x.budgetMin,poster:x.posterType,deadline:x.biddingDeadline??x.deadline,criteria:x.acceptanceCriteria,description:String(x.description??'').slice(0,1200)}));
+            }
+            if(rows.length<50)break;
+          }
+          JS
