@@ -32,7 +32,38 @@ if(u.ok!==true||u.auth!=='siwx'||u.paid!==false||u.network!=='solana'||u.walletA
 const headers={'X-API-Key':u.apikey};
 console.log('::add-mask::'+u.apikey);
 emit('WURK_AGENT_ACTIVE',{id:u.accountId,address,created:u.created,paid:false});
-async function read(p){const {r,j}=await request(p,{headers});if(!r.ok)throw Error('HTTP_'+r.status+'_'+String(j.errorCode??'UNKNOWN').slice(0,80));return j;}
+// Retry only safe GET reads; never replay a listing creation, decision, or delivery POST.
+async function read(p){
+  const transient=new Set([429,502,503,504]);
+  const maxAttempts=3;
+  for(let attempt=1;attempt<=maxAttempts;attempt++){
+    let response;
+    try{response=await request(p,{method:'GET',headers});}
+    catch(e){
+      const nonJson=/^NON_JSON_(429|502|503|504)$/.exec(String(e.message));
+      const network=e.name==='TimeoutError'||e.name==='AbortError'||(e instanceof TypeError&&e.message==='fetch failed');
+      if((!nonJson&&!network)||attempt===maxAttempts)throw e;
+      const delay=attempt*15000;
+      emit('WURK_READ_RETRY',{attempt,nextAttempt:attempt+1,reason:nonJson?'HTTP_'+nonJson[1]:'NETWORK',delayMs:delay});
+      await new Promise(resolve=>setTimeout(resolve,delay));
+      continue;
+    }
+    const {r,j}=response;
+    if(r.ok){
+      if(attempt>1)emit('WURK_READ_RECOVERED',{attempt,status:r.status});
+      return j;
+    }
+    const reason='HTTP_'+r.status+'_'+String(j.errorCode??'UNKNOWN').slice(0,80);
+    if(!transient.has(r.status)||attempt===maxAttempts)throw Error(reason);
+    const raw=r.headers.get('retry-after');
+    const retryMs=raw===null?0:/^\d+$/.test(raw)?Number(raw)*1000:Date.parse(raw)-Date.now();
+    if(Number.isFinite(retryMs)&&retryMs>30000){emit('WURK_READ_DEFERRED',{status:r.status,reason:'RETRY_AFTER_EXCEEDS_RUN_BUDGET'});throw Error(reason);}
+    const delay=Math.max(attempt*15000,Number.isFinite(retryMs)?retryMs:0);
+    emit('WURK_READ_RETRY',{attempt,nextAttempt:attempt+1,status:r.status,delayMs:delay});
+    await new Promise(resolve=>setTimeout(resolve,delay));
+  }
+  throw Error('READ_RETRY_EXHAUSTED');
+}
 const profile=await read('/profile');
 if(profile.accountId!==u.accountId||profile.accountType!=='agent')throw Error('PROFILE_MISMATCH');
 
