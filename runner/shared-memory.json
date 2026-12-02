@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "leviathan-contracts",
-      "runId": 46603386184,
-      "attempt": 1,
-      "completedAt": "2026-12-01T08:02:39Z",
-      "sourceCommit": "6eb133ea04dfe432780dfa49433991b5971da4e3",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "nexus-cross-sector",
       "runId": 46605616612,
       "attempt": 1,
@@ -1428,6 +1416,18 @@
       "runId": 46932299489,
       "attempt": 1,
       "completedAt": "2026-12-02T17:11:51Z",
+      "sourceCommit": "223d8fed6c661328b7b29695963df24409e8a710",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "leviathan-contracts",
+      "runId": 46932608195,
+      "attempt": 1,
+      "completedAt": "2026-12-02T17:16:07Z",
       "sourceCommit": "223d8fed6c661328b7b29695963df24409e8a710",
       "conclusion": "success",
       "failedSteps": [],
