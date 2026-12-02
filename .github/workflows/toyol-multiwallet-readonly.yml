@@ -23,3 +23,5 @@ jobs:
           await Promise.all([evm('Base USDC',B,8453,base,USDC),evm('Sendstables Base USDC',B,8453,send,USDC),evm('Tempo OUSD',T,4217,base,'0x20c0000000000000000000006a37da5c996874be'),evm('Tempo PathUSD',T,4217,base,'0x20c0000000000000000000000000000000000000'),(async()=>{try{const a=await rpc(S,'getBalance',[sol,{commitment:'finalized'}]);emit('Solana SOL',{lamports:String(a.value),slot:a.context.slot});const b=await rpc(S,'getTokenAccountsByOwner',[sol,{mint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'},{encoding:'jsonParsed',commitment:'finalized'}]);let total=0n;for(const row of b.value){const i=row.account.data.parsed.info;if(i.owner!==sol||i.tokenAmount.decimals!==6||i.mint!=='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v')throw Error('TOKEN_MISMATCH');total+=BigInt(i.tokenAmount.amount)}emit('Solana USDC',{raw:String(total),decimals:6,slot:b.context.slot})}catch(e){emit('Solana',{error:e.message})}})()]);
           console.log('READ_ONLY_NO_SIGN_NO_TRANSFER');
           JS
+
+# Operator-requested read-only balance verification on 2026-12-02.
