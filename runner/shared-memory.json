@@ -2,42 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "orion-mega-contracts",
-      "runId": 46870490025,
-      "attempt": 1,
-      "completedAt": "2026-12-02T11:22:16Z",
-      "sourceCommit": "b3957d0279d6c29b3e204006dcace50a26127bb0",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "multihopper",
-      "runId": 46873430383,
-      "attempt": 1,
-      "completedAt": "2026-12-02T11:40:13Z",
-      "sourceCommit": "ec34b836124b6be213bf9f997a34fc8e457ab062",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "nexus-cross-sector",
-      "runId": 46874813046,
-      "attempt": 1,
-      "completedAt": "2026-12-02T11:48:36Z",
-      "sourceCommit": "ec34b836124b6be213bf9f997a34fc8e457ab062",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "leviathan-contracts",
       "runId": 46879777969,
       "attempt": 1,
@@ -1443,6 +1407,44 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 47214720072,
+      "attempt": 1,
+      "completedAt": "2026-12-03T22:12:02Z",
+      "sourceCommit": "6ffcf3dade6ddb5c165f1802b846f7aec4cfc6da",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 47214734081,
+      "attempt": 1,
+      "completedAt": "2026-12-03T22:12:34Z",
+      "sourceCommit": "6ffcf3dade6ddb5c165f1802b846f7aec4cfc6da",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 47215041748,
+      "attempt": 1,
+      "completedAt": "2026-12-03T22:13:33Z",
+      "sourceCommit": "3ba41048c70dc927f0fa919178ba44b49aac269a",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
