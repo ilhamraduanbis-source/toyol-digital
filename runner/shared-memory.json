@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "multihopper",
-      "runId": 47036607424,
-      "attempt": 1,
-      "completedAt": "2026-12-03T04:37:35Z",
-      "sourceCommit": "8f8162a5beecfa8b7fa0bd07d036b5728529bc27",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "leviathan-contracts",
       "runId": 47038442087,
       "attempt": 1,
@@ -1443,6 +1431,20 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 47326853446,
+      "attempt": 1,
+      "completedAt": "2026-12-04T11:37:34Z",
+      "sourceCommit": "b9f8b86132a48c44fa41f70699b04029b489f735",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
