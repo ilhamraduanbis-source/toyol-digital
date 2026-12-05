@@ -120,7 +120,15 @@ globalThis.controller={
     const travel=spec.gun.shellSpeed>0?distance(u,target)/spec.gun.shellSpeed:0;
     const lead=Math.min(8,Math.max(0,travel));
     const h=target.heading*2*Math.PI/A;
-    const ax=Math.round(target.x+Math.cos(h)*target.speed*lead),ay=Math.round(target.y+Math.sin(h)*target.speed*lead);
+    const ay=Math.round(target.y+Math.sin(h)*target.speed*lead);
+    const ax=Math.round(target.x+Math.cos(h)*target.speed*lead);
+    order.fire={x:ax,y:ay};
+   }
+   if(goal)order.move={x:goal.x,y:goal.y};
+   orders.push(order);
+  }
+  return orders;
+ }ed*lead),ay=Math.round(target.y+Math.sin(h)*target.speed*lead);
     const aim=[clamp(ax,0,map.width*F-1),clamp(ay,0,map.height*F-1)],aimAngle=angle(aim[0]-u.x,aim[1]-u.y);
     order.aimAt=aim;
     if(spec.gun.mode==="direct"&&u.reload===0&&distance(u,target)<=spec.gun.maxRange&&Math.abs(delta(u.turret,aimAngle))<=spec.gun.aimTolerance)order.fire=aim;
