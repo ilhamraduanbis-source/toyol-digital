@@ -1,0 +1,29 @@
+name: Toyol registry runtime read-only access probe v1.3
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe canonical registry access without printing contents
+        env:
+          RUNTIME_TOKEN: ${{ github.token }}
+          REGISTRY_TOKEN: ${{ secrets.TOYOL_REGISTRY_READ_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          const endpoint = 'https://api.github.com/repos/ilhamraduanbis-source/toyol-private-bridge/contents/TOYOL-ACCOUNT-REGISTRY.json?ref=main';
+          async function probe(label, token) {
+            if (!token) { console.log(label + '_MISSING'); return false; }
+            const response = await fetch(endpoint, {
+              headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'},
+              redirect: 'error', signal: AbortSignal.timeout(15000)
+            });
+            console.log(label + '_HTTP ' + response.status);
+            return response.ok;
+          }
+          await probe('REPOSITORY_RUNTIME_TOKEN', process.env.RUNTIME_TOKEN);
+          if (!await probe('SCOPED_REGISTRY_TOKEN', process.env.REGISTRY_TOKEN)) process.exitCode = 1;
+          JS
