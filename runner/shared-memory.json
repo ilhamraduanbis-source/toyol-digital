@@ -2,42 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "multihopper",
-      "runId": 47498272327,
-      "attempt": 1,
-      "completedAt": "2026-12-05T08:17:05Z",
-      "sourceCommit": "9d4e086ffa6ee4d2f7b27131bded78b647216209",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "payment-reconciliation",
-      "runId": 47498992112,
-      "attempt": 1,
-      "completedAt": "2026-12-05T08:25:36Z",
-      "sourceCommit": "9d4e086ffa6ee4d2f7b27131bded78b647216209",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "go-hybrid-4488",
-      "runId": 47499120508,
-      "attempt": 1,
-      "completedAt": "2026-12-05T08:26:45Z",
-      "sourceCommit": "9d4e086ffa6ee4d2f7b27131bded78b647216209",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "frantic-delivery",
       "runId": 47499486237,
       "attempt": 1,
@@ -1438,6 +1402,44 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "leviathan-contracts",
+      "runId": 47606153405,
+      "attempt": 1,
+      "completedAt": "2026-12-06T04:01:51Z",
+      "sourceCommit": "a4aa7d6dcf451f482bb5d5908aba0ee8f3a8d624",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "go-hybrid-4488",
+      "runId": 47606155436,
+      "attempt": 1,
+      "completedAt": "2026-12-06T04:01:56Z",
+      "sourceCommit": "a4aa7d6dcf451f482bb5d5908aba0ee8f3a8d624",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 47606585253,
+      "attempt": 1,
+      "completedAt": "2026-12-06T04:07:06Z",
+      "sourceCommit": "a4aa7d6dcf451f482bb5d5908aba0ee8f3a8d624",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
