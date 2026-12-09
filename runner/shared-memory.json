@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "payment-reconciliation",
-      "runId": 47988812347,
-      "attempt": 1,
-      "completedAt": "2026-12-08T04:44:32Z",
-      "sourceCommit": "bae5c5f346d957dda6b1b3c81aa98b47781205e6",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "titan-awards",
       "runId": 47994239118,
       "attempt": 1,
@@ -1447,6 +1435,20 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 48255115210,
+      "attempt": 1,
+      "completedAt": "2026-12-09T07:48:36Z",
+      "sourceCommit": "828db2d04a6ad1096c034e965e6254402237775e",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
