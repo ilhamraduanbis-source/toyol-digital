@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "payment-reconciliation",
-      "runId": 48237774765,
-      "attempt": 1,
-      "completedAt": "2026-12-09T05:40:52Z",
-      "sourceCommit": "913b18fb31e79a33ded767f0ac98bdbdd55d9acb",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "atlas-mega-contracts",
       "runId": 48238518279,
       "attempt": 1,
@@ -1444,6 +1432,20 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 48535096598,
+      "attempt": 1,
+      "completedAt": "2026-12-10T11:24:53Z",
+      "sourceCommit": "121bb91017c46b3aeb946dc83072b9fd1859e981",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
