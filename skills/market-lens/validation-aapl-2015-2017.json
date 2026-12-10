@@ -1,0 +1,188 @@
+{
+  "source": "https://github.com/plotly/datasets/blob/master/finance-charts-apple.csv",
+  "dataBlob": "7b1bab3953bb5cdf47e84de1048ca04b0c991987",
+  "codeBlob": "32dccf5ba113bd3d7c6d1a431e5220263d67051b",
+  "testBlob": "bfde85c798e0649a04471e971308b34f5f35fb13",
+  "tests": [
+    {
+      "name": "strong breakout",
+      "pass": true
+    },
+    {
+      "name": "quiet volume blocks",
+      "pass": true
+    },
+    {
+      "name": "zero baseline fails closed",
+      "pass": true
+    },
+    {
+      "name": "liquidity gate",
+      "pass": true
+    },
+    {
+      "name": "ATR gate",
+      "pass": true
+    },
+    {
+      "name": "no future dependence",
+      "pass": true
+    },
+    {
+      "name": "unclosed rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate time rejected",
+      "pass": true
+    },
+    {
+      "name": "short history rejected",
+      "pass": true
+    },
+    {
+      "name": "bad OHLC rejected",
+      "pass": true
+    },
+    {
+      "name": "no repeat trigger",
+      "pass": true
+    },
+    {
+      "name": "invalid options rejected",
+      "pass": true
+    }
+  ],
+  "period": [
+    "2015-02-17",
+    "2017-02-16"
+  ],
+  "evaluation": [
+    "2015-07-09",
+    "2017-02-16"
+  ],
+  "bars": 506,
+  "evaluated": 407,
+  "signals": 13,
+  "statusCounts": {
+    "WEAK": 244,
+    "WATCH": 145,
+    "CANDIDATE": 18
+  },
+  "events": [
+    {
+      "h": 5,
+      "n": 13,
+      "positive": 8,
+      "mean": 1.1983614479835416
+    },
+    {
+      "h": 10,
+      "n": 13,
+      "positive": 10,
+      "mean": 1.9877128745547479
+    },
+    {
+      "h": 20,
+      "n": 11,
+      "positive": 7,
+      "mean": 0.5473784529883384
+    }
+  ],
+  "net": {
+    "trades": 9,
+    "wins": 6,
+    "returnPct": 1.1049494208806854,
+    "maxDrawdownPct": 0.33980823336831056,
+    "profitFactor": 2.3543641782671925,
+    "details": [
+      {
+        "entry": "2015-12-07",
+        "exit": "2015-12-08",
+        "reason": "weakness",
+        "pnl": -17.52975500139769,
+        "returnPct": -1.752975500139764
+      },
+      {
+        "entry": "2016-03-21",
+        "exit": "2016-04-04",
+        "reason": "target",
+        "pnl": 45.92679489052591,
+        "returnPct": 4.600744481410901
+      },
+      {
+        "entry": "2016-07-28",
+        "exit": "2016-08-08",
+        "reason": "target",
+        "pnl": 43.70172536876214,
+        "returnPct": 4.357797681417419
+      },
+      {
+        "entry": "2016-09-08",
+        "exit": "2016-09-09",
+        "reason": "weakness",
+        "pnl": -29.781530413063024,
+        "returnPct": -2.9568346287260128
+      },
+      {
+        "entry": "2016-09-14",
+        "exit": "2016-09-15",
+        "reason": "target",
+        "pnl": 43.68913044311853,
+        "returnPct": 4.350502918940458
+      },
+      {
+        "entry": "2016-10-12",
+        "exit": "2016-10-19",
+        "reason": "stop",
+        "pnl": -34.27308004730094,
+        "returnPct": -3.3980823336831723
+      },
+      {
+        "entry": "2016-10-26",
+        "exit": "2016-10-27",
+        "reason": "weakness",
+        "pnl": 4.0846061061976116,
+        "returnPct": 0.4063583851946495
+      },
+      {
+        "entry": "2016-12-14",
+        "exit": "2017-01-03",
+        "reason": "weakness",
+        "pnl": 1.2457959700627725,
+        "returnPct": 0.12388807986816186
+      },
+      {
+        "entry": "2017-01-18",
+        "exit": "2017-02-01",
+        "reason": "target",
+        "pnl": 53.43125477116382,
+        "returnPct": 5.312808632060939
+      }
+    ]
+  },
+  "gross": {
+    "trades": 9,
+    "wins": 6,
+    "returnPct": 1.584992231868787,
+    "maxDrawdownPct": 0.31351693382394297,
+    "profitFactor": 3.3971588165829947
+  },
+  "early": {
+    "trades": 2,
+    "wins": 1,
+    "returnPct": 0.2839703988912756,
+    "maxDrawdownPct": 0.27161893840146334,
+    "profitFactor": 2.61993364350295
+  },
+  "late": {
+    "trades": 7,
+    "wins": 5,
+    "returnPct": 0.8186542861475132,
+    "maxDrawdownPct": 0.33980823336832167,
+    "profitFactor": 2.2816860739437748
+  },
+  "splitDate": "2016-04-28",
+  "benchmarkPct": 12.725914882984934,
+  "limitations": "Research-only AAPL dataset, non-adjusted OHLC, no dividends, no lot constraints; independent next-open simulator, stop-first on ambiguous candles, not TradingView execution. Fractional shares, 10% cash allocation, 0.25% fee each side, $0.02 market/stop slippage. Chronological halves descriptive, not independent holdout as parameters were not calibrated. Benchmark raw buy-and-hold 100% exposure not risk-matched."
+}
