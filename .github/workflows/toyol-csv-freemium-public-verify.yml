@@ -1,0 +1,53 @@
+name: Toyol — CSV freemium public acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['skills/csv-evidence/wrangler.jsonc']
+permissions:
+  contents: read
+concurrency:
+  group: toyol-csv-public-acceptance
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify candidate routes after connected Cloudflare build, no payment
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://toyol-csv-evidence.ilhamraduan-bis.workers.dev';
+          const req=(p,o={})=>fetch(base+p,{...o,redirect:'error',signal:AbortSignal.timeout(15000)});
+          const post=(p,body)=>req(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+          const sample={csv:'id,name\n1,Ada\n1,Ada\n2,\n'};
+          // Allow a bounded window for the independently triggered Cloudflare build.
+          let basic;
+          for(let i=0;i<8;i++){
+            basic=await post('/v1/csv/basic',sample);
+            console.log('TOYOL_PUBLIC_BASIC_PROBE '+JSON.stringify({attempt:i+1,status:basic.status}));
+            if(basic.status===200)break;
+            if(![404,503,429].includes(basic.status))throw Error('UNEXPECTED_BASIC_STATUS');
+            if(i<7)await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.equal(basic.status,200);
+          const report=await basic.json();
+          assert.equal(report.schema,'toyol.csv-basic.v1');
+          assert.equal(report.counts.DUPLICATE_RECORD,1);
+          assert.equal(basic.headers.has('payment-required'),false);
+          const health=await req('/health');assert.equal(health.status,200);assert.equal((await health.json()).ok,true);
+          for(const path of ['/sample','/openapi.json','/.well-known/x402'])assert.equal((await req(path)).status,200);
+          for(const [path,amount] of [['/v1/csv/audit','10000'],['/v2/csv/repair','50000']]){
+            const r=await post(path,sample);assert.equal(r.status,402);
+            const q=JSON.parse(Buffer.from(r.headers.get('payment-required'),'base64').toString());
+            assert.equal(q.x402Version,2);
+            const a=q.accepts.find(x=>x.network==='eip155:8453');
+            assert.equal(a.amount,amount);assert.equal(a.scheme,'exact');
+            assert.equal(a.payTo.toLowerCase(),'0xac57ad3c3f233e5865c3cd652f67ffc82a7af431');
+            assert.equal(a.asset.toLowerCase(),'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913');
+            assert.ok(q.extensions?.bazaar);
+          }
+          assert.equal((await post('/v2/csv/repair',{csv:'a,b\n1'})).status,400);
+          console.log('TOYOL_FREEMIUM_PRODUCTION_ACCEPTANCE '+JSON.stringify({free:200,legacyQuoteAtomic:'10000',repairQuoteAtomic:'50000',invalidRepair:400,paid:false,ownerSpend:0}));
+          JS
