@@ -26,6 +26,22 @@ A standalone **Python 3.10+**, no-subscription, no-dependency, **offline CSV val
 
 ---
 
+## Toyol CSV Freemium — choose your service
+
+All routes use the existing [Toyol CSV API](https://toyol-csv-evidence.ilhamraduan-bis.workers.dev). No subscription. Nonsensitive CSV only.
+
+| Service | Price | Result |
+| --- | --- | --- |
+| [Basic](/skills/csv-evidence/SKILL.md) — POST /v1/csv/basic | Free | Counts and structural diagnostics, bounded to 16 KiB, 200 data records, 30 columns; rate limited |
+| Evidence — POST /v1/csv/audit | 0.01 USDC | Detailed record-level audit and SHA-256 evidence |
+| CSV Repair Pro — 0.05 USDC | 0.05 USDC | POST /v2/csv/repair — opt-in cleaned copy, before/after audit and change evidence |
+
+[Fixed synthetic repair sample](https://toyol-csv-evidence.ilhamraduan-bis.workers.dev/v2/csv/sample) (check availability first) · [Buyer instructions](skills/csv-evidence/SKILL.md) · [OpenAPI](https://toyol-csv-evidence.ilhamraduan-bis.workers.dev/openapi.json)
+
+All three production routes passed unsigned acceptance checks on 11 December 2026 ([CI evidence](https://github.com/ilhamraduanbis-source/toyol-digital/actions/runs/48702271595)). The historical PayAPI paid test covers Evidence only, not Repair Pro. Independent Pro paid settlement remains unverified. No automatic repair of ambiguous structure, invented missing values or merging conflicting records. Review output before importing.
+
+---
+
 ## Buy Toyol's verified CSV audit API
 
 **[Toyol CSV Evidence — settlement-verified on PayAPI Market](https://payapi.market/api/toyol-csv-evidence-data-quality-audit)**
