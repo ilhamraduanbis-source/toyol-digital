@@ -1,0 +1,56 @@
+name: Toyol — CSV Pro public discovery and free directory admission
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/toyol-csv-pro-distribute.yml']
+permissions:
+  contents: read
+concurrency:
+  group: toyol-csv-pro-directory-once
+  cancel-in-progress: false
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Check public product contract, then submit distinct Pro endpoint once
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const base='https://toyol-csv-evidence.ilhamraduan-bis.workers.dev';
+          const url=base+'/v2/csv/repair',api='https://402index.io/api/v1';
+          const request=(u,o={})=>fetch(u,{...o,redirect:'error',signal:AbortSignal.timeout(15000)});
+          const post=(u,body)=>request(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+          const sample={csv:'id,name\n1, Ada \n1, Ada \n2,\n',operations:{trimColumns:['name'],deduplicateExactRecords:true}};
+          let manifest;
+          for(let i=0;i<6;i++){
+            const r=await request(base+'/.well-known/x402');
+            if(r.ok)manifest=await r.json();
+            if(manifest?.tools?.some(t=>t.name==='csv_repair'&&t.price===0.05))break;
+            if(i<5)await new Promise(r=>setTimeout(r,10000));
+          }
+          assert.equal(manifest?.tools?.find(t=>t.name==='csv_audit')?.price,0.01);
+          assert.equal(manifest?.tools?.find(t=>t.name==='csv_repair')?.price,0.05);
+          assert.equal(manifest?.freeTools?.find(t=>t.name==='csv_basic')?.price,0);
+          const root=await (await request(base)).json();assert.equal(root.suiteVersion,'2.0');
+          const spec=await (await request(base+'/openapi.json')).json();
+          assert.equal(spec.paths['/v2/csv/repair'].post['x-payment-info'].price.amount,'0.05');
+          const demo=await (await request(base+'/v2/csv/sample')).json();
+          assert.equal(demo.result.before.records,3);assert.equal(demo.result.after.records,2);
+          assert.equal((await post(base+'/v1/csv/basic',{csv:'a\n1\n1'})).status,200);
+          for(const [path,amount] of [['/v1/csv/audit','10000'],['/v2/csv/repair','50000']]){
+            const r=await post(base+path,path.includes('repair')?sample:{csv:sample.csv});assert.equal(r.status,402);
+            const q=JSON.parse(Buffer.from(r.headers.get('payment-required'),'base64').toString());
+            assert.equal(q.x402Version,2);
+            assert.ok(q.accepts.some(x=>x.amount===amount&&x.network==='eip155:8453'&&x.payTo.toLowerCase()==='0xac57ad3c3f233e5865c3cd652f67ffc82a7af431'&&x.asset.toLowerCase()==='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'));
+          }
+          console.log('TOYOL_PRO_DISCOVERY_PUBLIC_PASS');
+          const before=await request(api+'/services?q=toyol&protocol=x402');assert.equal(before.status,200);
+          const rows=await before.json();assert.ok(Array.isArray(rows.services));
+          const existing=rows.services.find(x=>x.url===url&&x.protocol.toLowerCase()==='x402');
+          if(existing){console.log('TOYOL_PRO_DIRECTORY_ALREADY_PRESENT '+JSON.stringify({id:existing.id,url}));process.exit(0);}
+          const result=await post(api+'/register',{url,name:'Toyol CSV Repair Pro',protocol:'x402',http_method:'POST',probe_body:JSON.stringify(sample),description:'Opt-in exact duplicate and blank record removal, selected-column trimming, cleaned CSV, before/after audit and change evidence. Nonsensitive data only; does not invent missing values or merge conflicting IDs.',price_usd:0.05,payment_asset:'USDC',payment_network:'Base',provider:'Toyol Digital',category:'developer-tools'});
+          const data=await result.json();const row=data.service??data;
+          console.log('TOYOL_PRO_DIRECTORY_RESPONSE '+JSON.stringify({http:result.status,id:row.id??null,status:row.status??data.status??null,url:row.url??null,message:data.error??data.message??null,ownerSpend:0}));
+          assert.ok([200,201,409].includes(result.status),'Registration refused; do not retry or pay');
+          JS
