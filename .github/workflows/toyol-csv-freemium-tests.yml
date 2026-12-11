@@ -1,0 +1,25 @@
+name: Toyol — CSV freemium regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/csv-evidence/audit.mjs'
+      - 'skills/csv-evidence/freemium.mjs'
+      - 'skills/csv-evidence/freemium.test.mjs'
+      - '.github/workflows/toyol-csv-freemium-tests.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run original audit and new freemium tests, without network or payment
+        run: |
+          node --version
+          node --check skills/csv-evidence/freemium.mjs
+          node --test skills/csv-evidence/audit.test.mjs skills/csv-evidence/freemium.test.mjs
