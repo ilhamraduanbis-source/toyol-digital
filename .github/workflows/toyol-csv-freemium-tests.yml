@@ -9,13 +9,14 @@ on:
       - 'skills/csv-evidence/freemium.test.mjs'
       - 'skills/csv-evidence/worker-freemium.mjs'
       - 'skills/csv-evidence/freemium-http.test.mjs'
+      - 'skills/csv-evidence/wrangler.freemium-local.jsonc'
       - '.github/workflows/toyol-csv-freemium-tests.yml'
 permissions:
   contents: read
 jobs:
   regression:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -31,3 +32,45 @@ jobs:
       - name: Verify candidate HTTP free gate and real unsigned quotes
         working-directory: skills/csv-evidence
         run: node --test freemium-http.test.mjs
+      - name: Bundle staged Worker without credentials or deployment
+        working-directory: skills/csv-evidence
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --no-install wrangler deploy --dry-run --config wrangler.freemium-local.jsonc --outdir "${RUNNER_TEMP}/toyol-freemium-bundle"
+      - name: Test actual local Workers runtime with rate limit binding
+        working-directory: skills/csv-evidence
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --no-install wrangler dev --local --config wrangler.freemium-local.jsonc --ip 127.0.0.1 --port 8794 > "$RUNNER_TEMP/toyol-freemium.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS --max-time 3 http://127.0.0.1:8794/health; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then cat "$RUNNER_TEMP/toyol-freemium.log"; exit 1; fi
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='http://127.0.0.1:8794';
+          const post=(route,body)=>fetch(origin+route,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
+          const sample={csv:'id,name\n1,Ada\n1,Ada\n'};
+          const free=await post('/v1/csv/basic',sample);
+          assert.equal(free.status,200);
+          assert.equal((await free.json()).counts.DUPLICATE_RECORD,1);
+          for(const [route,amount] of [['/v1/csv/audit','10000'],['/v2/csv/repair','50000']]){
+            const r=await post(route,sample);assert.equal(r.status,402);
+            const q=JSON.parse(Buffer.from(r.headers.get('payment-required'),'base64').toString());
+            assert.equal(q.x402Version,2);
+            const a=q.accepts.find(x=>x.network==='eip155:8453');
+            assert.equal(a.amount,amount);
+            assert.equal(a.payTo.toLowerCase(),'0xac57ad3c3f233e5865c3cd652f67ffc82a7af431');
+            assert.equal(a.asset.toLowerCase(),'0x833589fcd6edb6e08f4c7c32d4f71b54bda02913');
+          }
+          const statuses=[];
+          for(let i=0;i<12;i++){const r=await post('/v1/csv/basic',sample);statuses.push(r.status);assert.ok([200,429].includes(r.status));}
+          assert.ok(statuses.includes(429),'Local limiter did not reject burst');
+          console.log('TOYOL_FREEMIUM_WORKERS_PASS '+JSON.stringify({free:200,legacyQuoteAtomic:'10000',repairQuoteAtomic:'50000',limiterRejected:true,paid:false,deployed:false}));
+          JS
