@@ -1,6 +1,6 @@
-// Candidate entrypoint only. Production wrangler.jsonc still points at worker.mjs.
-// Do not deploy until account-level free-plan limits and FREE_CSV_LIMITER are verified.
+// Freemium production entrypoint. Legacy audit route and payment terms are preserved.
 import app from './worker.mjs';
+import {Hono} from 'hono';
 import {basicCsv,repairCsv} from './freemium.mjs';
 import {paymentMiddleware,x402ResourceServer} from '@x402/hono';
 import {ExactEvmScheme} from '@x402/evm/exact/server';
@@ -44,4 +44,31 @@ app.use(route,async(c,next)=>{
  return paymentMiddleware(paymentRoute,server)(c,next);
 });
 app.post(route,c=>c.get('repair')?c.json(c.get('repair')):c.json({error:'CSV required'},400));
-export default app;
+// Additive discovery: retain legacy fields and route terms for existing agents.
+const gateway=new Hono();
+const origin='https://toyol-csv-evidence.ilhamraduan-bis.workers.dev';
+const basicSchema={type:'object',required:['csv'],additionalProperties:false,properties:{csv:{type:'string',description:'Nonsensitive UTF-8 CSV; max 16 KiB, 200 data records, 30 columns'}}};
+const repairSchema={type:'object',...inputSchema};
+const products=[
+ {name:'CSV Basic',method:'POST',url:origin+basic,priceUsdc:'0',description:'Free structural and duplicate summary; limited to 16 KiB, 200 data records and 30 columns. Shared rate limit.'},
+ {name:'CSV Evidence',method:'POST',url:origin+'/v1/csv/audit',priceUsdc:'0.01',description:'Detailed audit with custom required and unique columns, record locations and SHA-256.'},
+ {name:'CSV Repair Pro',method:'POST',url:origin+route,priceUsdc:'0.05',description:'Opt-in exact duplicate removal, blank record removal, selected-column trimming, cleaned CSV and before/after evidence. Does not invent missing values or merge conflicting records.'}
+];
+const metaHeaders={'Cache-Control':'public, max-age=300','Access-Control-Allow-Origin':'*'};
+async function legacy(c){return (await app.request(c.req.url,{method:'GET'},c.env)).json();}
+gateway.get('/',async c=>c.json({...await legacy(c),suiteVersion:'2.0',products,repairSample:origin+'/v2/csv/sample'},200,metaHeaders));
+gateway.get('/.well-known/x402',async c=>{
+ const old=await legacy(c);
+ return c.json({...old,resources:[...old.resources,origin+route],tools:[...old.tools,{name:'csv_repair',url:origin+route,method:'POST',description:products[2].description,price:0.05,currency:'USDC',network,payTo,inputSchema:repairSchema,example}],freeTools:[{name:'csv_basic',url:origin+basic,method:'POST',price:0,inputSchema:basicSchema,example:{csv:'id,name\n1,Ada\n1,Ada\n'}}],repairSample:origin+'/v2/csv/sample'},200,metaHeaders);
+});
+gateway.get('/openapi.json',async c=>{
+ const old=await legacy(c);
+ const body=(schema,example)=>({required:true,content:{'application/json':{schema,example}}});
+ const responses={'200':{description:'Successful result'},'400':{description:'Invalid input; not charged'},'413':{description:'Input too large'},'415':{description:'JSON required'}};
+ old.paths[basic]={post:{operationId:'basicCsv',summary:products[0].description,security:[],requestBody:body(basicSchema,{csv:'id,name\n1,Ada\n1,Ada\n'}),responses:{...responses,'429':{description:'Free quota rate limited'},'503':{description:'Free tier unavailable'}}}};
+ old.paths[route]={post:{operationId:'repairCsv',summary:products[2].description,'x-payment-info':{protocols:['x402'],price:{mode:'fixed',currency:'USD',amount:'0.05'}},security:[{x402:[]}],requestBody:body(repairSchema,example),responses:{...responses,'402':old.paths['/v1/csv/audit'].post.responses['402']}}};
+ return c.json(old,200,metaHeaders);
+});
+gateway.get('/v2/csv/sample',async c=>c.json({input:example,result:await repairCsv(example),note:'Fixed synthetic sample, not an external paid settlement. Customer-supplied repair requires 0.05 USDC.'},200,metaHeaders));
+gateway.route('/',app);
+export default gateway;
