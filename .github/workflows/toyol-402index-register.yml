@@ -1,0 +1,41 @@
+name: Toyol — 402 Index free method-aware registration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/toyol-402index-register.yml']
+permissions:
+  contents: read
+concurrency:
+  group: toyol-402index-register
+  cancel-in-progress: false
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Register existing POST endpoint through documented free API if absent
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const url='https://toyol-csv-evidence.ilhamraduan-bis.workers.dev/v1/csv/audit';
+          const api='https://402index.io/api/v1';
+          const request=(u,o={})=>fetch(u,{...o,redirect:'error',signal:AbortSignal.timeout(20000)});
+          const probeBody=JSON.stringify({csv:'id,name\n1,Ada\n1,Ada\n2,\n',required:['name'],unique:['id']});
+          const check=await request(url,{method:'POST',headers:{'content-type':'application/json'},body:probeBody});
+          assert.equal(check.status,402);
+          const q=JSON.parse(Buffer.from(check.headers.get('payment-required'),'base64').toString());
+          assert.equal(q.x402Version,2);
+          assert.ok(q.accepts.some(x=>x.amount==='10000'&&x.network==='eip155:8453'&&x.asset.toLowerCase()==='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'&&x.payTo.toLowerCase()==='0xac57ad3c3f233e5865c3cd652f67ffc82a7af431'));
+          const before=await request(api+'/services?q=toyol&protocol=x402');
+          assert.equal(before.status,200);
+          const rows=await before.json();
+          assert.ok(Array.isArray(rows.services));
+          const existing=rows.services.find(x=>x.url===url&&x.protocol.toLowerCase()==='x402');
+          if(existing){console.log('TOYOL_402INDEX_ALREADY_PRESENT '+JSON.stringify({id:existing.id,url:existing.url}));process.exit(0);}
+          const result=await request(api+'/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url,name:'Toyol CSV Evidence',protocol:'x402',http_method:'POST',probe_body:probeBody,description:'Deterministic CSV pre-import data quality audit with duplicate rows and headers, missing required values, duplicate keys, malformed record widths, record locations and SHA-256 fingerprint. Nonsensitive CSV only.',price_usd:0.01,payment_asset:'USDC',payment_network:'Base',provider:'Toyol Digital',category:'developer-tools'})});
+          const data=await result.json();
+          const row=data.service??data;
+          console.log('TOYOL_402INDEX_RESPONSE '+JSON.stringify({http:result.status,id:row.id??null,status:row.status??data.status??null,url:row.url??null,error:data.error??data.message??null,ownerSpend:0}));
+          assert.ok([200,201].includes(result.status),'Registration not accepted; no payment or retry');
+          JS
