@@ -1,0 +1,41 @@
+name: Toyol — x402dash free registration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/toyol-x402dash-register.yml']
+permissions:
+  contents: read
+concurrency:
+  group: toyol-x402dash-register
+  cancel-in-progress: false
+jobs:
+  register:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify live unpaid quote and register once if absent
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const url='https://toyol-csv-evidence.ilhamraduan-bis.workers.dev/v1/csv/audit';
+          const api='https://api.x402dash.com';
+          const get=(p,o={})=>fetch(p,{...o,redirect:'error',signal:AbortSignal.timeout(20000)});
+          const quote=await get(url,{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+          assert.equal(quote.status,402);
+          const q=JSON.parse(Buffer.from(quote.headers.get('payment-required'),'base64').toString('utf8'));
+          assert.equal(q.x402Version,2);
+          assert.ok(q.accepts.some(x=>x.amount==='10000'&&x.network==='eip155:8453'&&x.payTo.toLowerCase()==='0xac57ad3c3f233e5865c3cd652f67ffc82a7af431'&&x.asset.toLowerCase()==='0x833589fcd6edb6e08f4c7c32d4f71b54bda02913'));
+          const lookup=api+'/v1/liveness?endpoint='+encodeURIComponent(url);
+          const prior=await get(lookup);
+          const priorText=await prior.text();
+          console.log('TOYOL_DIRECTORY_BEFORE '+JSON.stringify({http:prior.status,body:priorText.slice(0,3000)}));
+          if(prior.status===200){console.log('TOYOL_DIRECTORY_ALREADY_PRESENT');process.exit(0);}
+          assert.equal(prior.status,404);
+          const r=await get(api+'/v1/register',{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify({url,name:'Toyol CSV Evidence',description:'Deterministic CSV data quality audit: malformed record widths, duplicate headers and records, missing required values, duplicate unique keys, record locations and SHA-256 input fingerprint. 0.01 USDC per request on Base. Nonsensitive CSV only.',tags:['csv','data-quality','validation','duplicate-detection','sha256']})});
+          const result=await r.text();
+          console.log('TOYOL_DIRECTORY_REGISTER '+JSON.stringify({http:r.status,body:result.slice(0,5000),ownerSpend:0}));
+          assert.ok(r.ok,'Registration refused; no retry or payment');
+          const after=await get(lookup);
+          console.log('TOYOL_DIRECTORY_AFTER '+JSON.stringify({http:after.status,body:(await after.text()).slice(0,5000)}));
+          JS
