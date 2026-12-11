@@ -7,13 +7,15 @@ on:
       - 'skills/csv-evidence/audit.mjs'
       - 'skills/csv-evidence/freemium.mjs'
       - 'skills/csv-evidence/freemium.test.mjs'
+      - 'skills/csv-evidence/worker-freemium.mjs'
+      - 'skills/csv-evidence/freemium-http.test.mjs'
       - '.github/workflows/toyol-csv-freemium-tests.yml'
 permissions:
   contents: read
 jobs:
   regression:
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -23,3 +25,9 @@ jobs:
           node --version
           node --check skills/csv-evidence/freemium.mjs
           node --test skills/csv-evidence/audit.test.mjs skills/csv-evidence/freemium.test.mjs
+      - name: Install pinned service dependencies without deploying
+        working-directory: skills/csv-evidence
+        run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Verify candidate HTTP free gate and real unsigned quotes
+        working-directory: skills/csv-evidence
+        run: node --test freemium-http.test.mjs
