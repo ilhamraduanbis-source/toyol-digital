@@ -2,140 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "orion-mega-contracts",
-      "runId": 48934058111,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:03:08Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "titan-awards",
-      "runId": 48934056324,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:03:09Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "multihopper",
-      "runId": 48935085118,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:14:16Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "leviathan-contracts",
-      "runId": 48938304644,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:50:10Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "atlas-mega-contracts",
-      "runId": 48939071395,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:59:06Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "go-hybrid-4488",
-      "runId": 48939112892,
-      "attempt": 1,
-      "completedAt": "2026-12-12T05:59:29Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "orion-mega-contracts",
-      "runId": 48940258647,
-      "attempt": 1,
-      "completedAt": "2026-12-12T06:12:10Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "titan-awards",
-      "runId": 48942262960,
-      "attempt": 1,
-      "completedAt": "2026-12-12T06:34:30Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "nexus-cross-sector",
-      "runId": 48942884955,
-      "attempt": 1,
-      "completedAt": "2026-12-12T06:41:40Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "failure",
-      "failedSteps": [
-        "Preserve only Nexus public learning progress"
-      ],
-      "skippedSteps": [],
-      "lesson": "Inspect failed step before retry; change approach instead of duplicating work.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "payment-reconciliation",
-      "runId": 48942887120,
-      "attempt": 1,
-      "completedAt": "2026-12-12T06:41:42Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "multihopper",
-      "runId": 48943263430,
-      "attempt": 1,
-      "completedAt": "2026-12-12T06:45:36Z",
-      "sourceCommit": "17a58c1a5940ed7c2effbcc172e970bafb3c234a",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "go-hybrid-4488",
       "runId": 48944618304,
       "attempt": 1,
@@ -1466,6 +1332,142 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "multihopper",
+      "runId": 49087983571,
+      "attempt": 1,
+      "completedAt": "2026-12-13T08:36:42Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "leviathan-contracts",
+      "runId": 49089752792,
+      "attempt": 1,
+      "completedAt": "2026-12-13T08:56:02Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 49089754537,
+      "attempt": 1,
+      "completedAt": "2026-12-13T08:56:10Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "go-hybrid-4488",
+      "runId": 49089998455,
+      "attempt": 1,
+      "completedAt": "2026-12-13T08:58:46Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "atlas-mega-contracts",
+      "runId": 49091835044,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:18:16Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "orion-mega-contracts",
+      "runId": 49092872929,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:29:26Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 49094040356,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:41:55Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "titan-awards",
+      "runId": 49094682901,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:48:37Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "nexus-cross-sector",
+      "runId": 49095062894,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:52:57Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Preserve only Nexus public learning progress"
+      ],
+      "skippedSteps": [],
+      "lesson": "Inspect failed step before retry; change approach instead of duplicating work.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "go-hybrid-4488",
+      "runId": 49095675729,
+      "attempt": 1,
+      "completedAt": "2026-12-13T09:59:40Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 49096310591,
+      "attempt": 1,
+      "completedAt": "2026-12-13T10:06:08Z",
+      "sourceCommit": "ab96a10a1cd5d0f6eb17a1f3f035721bcca65787",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
