@@ -73,7 +73,7 @@ jobs:
           const quoteProof={...d,chainId:chain,type:'ed25519',address,signature:b58(sign(null,Buffer.from(msg),key))};
           const quote=await request(quotePath,{method:'POST',headers:{...json,'SIGN-IN-WITH-X':Buffer.from(JSON.stringify(quoteProof)).toString('base64url')},body});
           const v=quote.j.data??quote.j.quote??quote.j;
-          emit('QUOTE',{http:quote.r.status,keys:Object.keys(v),...Object.fromEntries(Object.entries(v).filter(([k])=>/^(amountGross|amountNet|feeAmount|grossAmount|netAmount|requiresAta|ataAddress|requiredAta|mint|asset|network|expiresAt|errorCode|message|walletAddress|sponsor.*)$/i.test(k)))});
+          emit('QUOTE',{http:quote.r.status,keys:Object.keys(v),...Object.fromEntries(Object.entries(v).filter(([k])=>/^(amountGross|amountNet|feeAmount|grossAmount|netAmount|requiresAta|ataAddress|requiredAta|mint|asset|network|expiresAt|errorCode|message|walletAddress|ataCreationSponsored|withdrawalMode)$/i.test(k)))});
           for(const endpoint of ['https://api.mainnet-beta.solana.com','https://solana-rpc.publicnode.com']){
             try {
               const r=await fetch(endpoint,{method:'POST',headers:json,body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getTokenAccountsByOwner',params:[address,{mint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'},{encoding:'jsonParsed',commitment:'finalized'}]}),signal:AbortSignal.timeout(8000)});
