@@ -82,6 +82,7 @@ jobs:
           }
           const swap=details(result.j);
           if(String(swap.status).toLowerCase()!=='completed')throw Error('SWAP_NOT_COMPLETED');
+          await new Promise(r=>setTimeout(r,10500));
           const after=await profile();
           emit('BALANCE_AFTER',after);
           if(!/^0[.]2891160*$/.test(after.base?.USDC)||!/^0(?:[.]0+)?$/.test(after.solana?.USDC))throw Error('CREDIT_DIFFERS_FROM_APPROVAL');
