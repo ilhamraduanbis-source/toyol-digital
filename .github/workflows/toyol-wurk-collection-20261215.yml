@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - name: Execute one approved internal swap and read the Base quote
+      - name: Read existing swap and Base quote
         env:
           TOYOL_SOLANA_KEYPAIR_JSON: ${{ secrets.TOYOL_SOLANA_KEYPAIR_JSON }}
         run: |
@@ -72,17 +72,9 @@ jobs:
           emit('BALANCE_BEFORE',before);
           let result=await post('/swap/status',{idempotencyKey});
           logSwap('IDEMPOTENCY_PRECHECK',result.r,result.j);
-          if(result.r.status===404){
-            if(!/^0[.]2899860*$/.test(before.solana?.USDC)||!/^0(?:[.]0+)?$/.test(before.base?.USDC))throw Error('APPROVED_BALANCE_CHANGED');
-            const d=await fetch(root+'/references/finance.md',{redirect:'error',signal:AbortSignal.timeout(15000)});
-            if(!d.ok||!(await d.text()).includes('0.3% bridge fee rounded up to one micro-unit'))throw Error('APPROVED_FEE_POLICY_CHANGED');
-            const gross=289986n,fee=(gross*3n+999n)/1000n;
-            if(fee!==870n||gross-fee!==289116n)throw Error('APPROVED_ARITHMETIC_CHANGED');
-            result=await post('/swap',{fromToken:'USDC',toToken:'USDC_BASE',amount:'0.289986',idempotencyKey});
-            logSwap('SWAP_CREATE',result.r,result.j);
-            if(!result.r.ok)throw Error('SWAP_CREATE_HTTP_'+result.r.status);
-          } else if(!result.r.ok) throw Error('IDEMPOTENCY_STATUS_HTTP_'+result.r.status);
-          for(let attempt=0;attempt<20&&['pending','initiated','queued','processing','accepted',''].includes(String(details(result.j).status??'').toLowerCase());attempt++){
+          if(!result.r.ok)throw Error('EXISTING_SWAP_STATUS_HTTP_'+result.r.status);
+          if(details(result.j).swapId!=='7ad9fad4-b058-4169-bbd0-363a6583d40b'&&details(result.j).id!=='7ad9fad4-b058-4169-bbd0-363a6583d40b')throw Error('SWAP_ID_MISMATCH');
+          for(let attempt=0;attempt<20&&['bridge_pending','bridge_processing','pending','initiated','queued','processing','accepted',''].includes(String(details(result.j).status??'').toLowerCase());attempt++){
             await new Promise(r=>setTimeout(r,11000));
             result=await post('/swap/status',{idempotencyKey});
             logSwap('SWAP_STATUS',result.r,result.j);
