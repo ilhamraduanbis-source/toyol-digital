@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "titan-awards",
-      "runId": 49237246089,
-      "attempt": 1,
-      "completedAt": "2026-12-14T07:40:55Z",
-      "sourceCommit": "5a8266e83a55a6683cfc12fb5e522746663dec3d",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "wurk-markdown-sales",
       "runId": 49237458329,
       "attempt": 1,
@@ -1456,6 +1444,20 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 49595137447,
+      "attempt": 1,
+      "completedAt": "2026-12-15T16:53:33Z",
+      "sourceCommit": "0d2b071705934aafb44dc851a673165f74817978",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
