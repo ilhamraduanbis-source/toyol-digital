@@ -93,5 +93,26 @@ jobs:
           const fee=micros(v.feeAmount), net=micros(v.amountNet);
           if(fee>400n||net<288716n||fee+net!==289116n||!(Date.parse(v.expiresAt)>Date.now()))throw Error('APPROVED_TERMS_NOT_MET');
           emit('OWNER_CONFIRMATION_GATE',{withinTerms:true,confirmationSent:false});
+          // Public contract discovery only; no withdrawal submission in this run.
+          for(const suffix of ['/skill.md','/openapi.json','/openapi-x402.json','/llms.txt']){
+            try{
+              const resp=await fetch(root+suffix,{redirect:'error',signal:AbortSignal.timeout(12000)});
+              const content=await resp.text();
+              if(!resp.ok||content.length>4000000){emit('DOC_UNAVAILABLE',{suffix,http:resp.status});continue;}
+              if(suffix.includes('openapi')){
+                const spec=JSON.parse(content);
+                for(const [p,methods] of Object.entries(spec.paths??{}))if(/withdraw/i.test(p)){
+                  const entry=JSON.stringify(methods);
+                  emit('PUBLIC_WITHDRAW_SCHEMA',{suffix,path:p,spec:entry.slice(0,14000)});
+                }
+              }else{
+                const lines=content.split('\n');
+                const indices=new Set();
+                lines.forEach((line,i)=>{if(/withdraw|finance.*\.md/i.test(line))for(let n=Math.max(0,i-2);n<=Math.min(lines.length-1,i+4);n++)indices.add(n);});
+                emit('PUBLIC_DOC_EXCERPT',{suffix,lines:[...indices].sort((a,b)=>a-b).map(i=>lines[i]).join('\n').slice(0,18000)});
+              }
+            }catch(e){emit('DOC_UNAVAILABLE',{suffix,error:e.name});}
+          }
+
 
           JS
