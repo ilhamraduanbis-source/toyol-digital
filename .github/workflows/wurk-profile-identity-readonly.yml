@@ -1,0 +1,81 @@
+name: Toyol WURK identity read-only diagnostic
+on:
+  push:
+    branches: [toyol/wurk-profile-identity-readonly-20261215]
+    paths: ['.github/workflows/wurk-profile-identity-readonly.yml']
+permissions:
+  contents: read
+jobs:
+  profile:
+    if: github.repository == 'ilhamraduanbis-source/toyol-digital'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read existing account profile only
+        env:
+          TOYOL_SOLANA_KEYPAIR_JSON: ${{ secrets.TOYOL_SOLANA_KEYPAIR_JSON }}
+        run: |
+          node --input-type=module <<'JS'
+          // Toyol MicroEarn: zero-spend WURK paid-job scout and strictly approved task submission.
+          // Separate from existing WURK store fulfillment. No ads, deposits, swaps or private keys in logs.
+          import {createPrivateKey,createPublicKey,sign,verify,createHash} from 'node:crypto';
+          import {readFileSync} from 'node:fs';
+          
+          const ROOT='https://api.wurk.fun';
+          const expected='At7TxA4e81Ai8X2TWZq944NSSbP1HaJB9iRug4vD1uQ';
+          const chain='solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp';
+          const alphabet='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+          function b58(b){let n=0n;for(const x of b)n=n*256n+BigInt(x);let s='';while(n){s=alphabet[Number(n%58n)]+s;n/=58n;}for(const x of b){if(x!==0)break;s='1'+s;}return s;}
+          const emit=(label,obj)=>console.log(label+' '+JSON.stringify(obj));
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          function allowedPath(p){if(typeof p!=='string'||!p.startsWith('/')||p.startsWith('//')||p.includes('://'))throw Error('INVALID_API_PATH');return p;}
+          async function query(p,opts={}){
+            p=allowedPath(p);
+            const method=opts.method||'GET';
+            const url=ROOT+p;
+            let attempt=0;
+            while(true){
+              const r=await fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(17000),headers:{Accept:'application/json',...(opts.headers||{})}});
+              const raw=await r.text();if(raw.length>3_000_000)throw Error('BODY_TOO_LARGE');
+              let body;try{body=JSON.parse(raw)}catch{throw Error('NON_JSON_'+r.status);}
+              if(method==='GET'&&[429,500,502,503,504].includes(r.status)&&attempt<2){attempt++;emit('MICRO_GET_RETRY',{endpoint:p,status:r.status,attempt});await sleep(attempt*2800);continue;}
+              return {status:r.status,ok:r.ok,body,headers:r.headers};
+            }
+          }
+          const raw=JSON.parse(process.env.TOYOL_SOLANA_KEYPAIR_JSON||'null');
+          if(!Array.isArray(raw)||raw.length!==64||!raw.every(n=>Number.isInteger(n)&&n>=0&&n<=255))throw Error('KEYPAIR_FORMAT');
+          const key=createPrivateKey({key:Buffer.concat([Buffer.from('302e020100300506032b657004220420','hex'),Buffer.from(raw.slice(0,32))]),format:'der',type:'pkcs8'});
+          const pub=createPublicKey(key),pk=Buffer.from(pub.export({format:'jwk'}).x,'base64url'),addr=b58(pk);
+          if(addr!==expected||!pk.equals(Buffer.from(raw.slice(32))))throw Error('WALLET_MISMATCH');
+          
+          const path='/solana/siwx/account-create',url=ROOT+path;
+          const challenge=await query(path,{method:'POST'});
+          const ext=challenge.body.extensions?.['sign-in-with-x'];const i=ext?.info;
+          const supported=ext?.supportedChains?.find(x=>x.chainId===chain&&x.type==='ed25519');
+          const now=Date.now();
+          if(challenge.status!==402||challenge.body.x402Version!==2||challenge.body.accepts?.length!==0||!supported||!i||i.domain!=='api.wurk.fun'||i.uri!==url||i.version!=='1'||i.statement!=='Sign in to create or access your WURK account and retrieve its API key on Solana'||!Array.isArray(i.resources)||i.resources.length!==1||i.resources[0]!==url||!/^[A-Za-z0-9]{8,128}$/.test(i.nonce??'')||Math.abs(Date.parse(i.issuedAt)-now)>300000||Date.parse(i.expirationTime)<=now||i.notBefore||i.requestId)throw Error('UNEXPECTED_FREE_AUTH');
+          const info={...i,chainId:chain,type:'ed25519',...(supported.signatureScheme?{signatureScheme:supported.signatureScheme}:{})};
+          const msg=[i.domain+' wants you to sign in with your Solana account:',addr,'',i.statement,'','URI: '+i.uri,'Version: '+i.version,'Chain ID: '+chain.split(':')[1],'Nonce: '+i.nonce,'Issued At: '+i.issuedAt,'Expiration Time: '+i.expirationTime,'Resources:','- '+url].join('\n');
+          const sig=sign(null,Buffer.from(msg),key);
+          if(!verify(null,Buffer.from(msg),pub,sig))throw Error('AUTH_SIGNATURE_FAILED');
+          const proof={...info,address:addr,signature:b58(sig)};
+          const login=await query(path,{method:'POST',headers:{'SIGN-IN-WITH-X':Buffer.from(JSON.stringify(proof)).toString('base64url')}});
+          const x=login.body;
+          if(!login.ok||x.ok!==true||x.auth!=='siwx'||x.paid!==false||x.walletAddress!==addr||x.accountType!=='agent'||typeof x.apikey!=='string'||x.apikey.length<8)throw Error('ACCOUNT_ACCESS_FAILED');
+          if(x.created!==false||x.accountId!=='46d40f1d-04c6-414c-96a6-84302f7fd77c')throw Error('EXISTING_ACCOUNT_REQUIRED');
+          console.log('::add-mask::'+x.apikey);
+          const headers={'X-API-Key':x.apikey};
+          emit('MICRO_AGENT',{address:addr,account:x.accountId,payment:'NOT_VERIFIED',onboardingCost:0});
+          
+          async function read(p){
+            const r=await query(p,{headers});
+            if(!r.ok)throw Error('READ_HTTP_'+r.status+'_'+String(r.body.errorCode||'UNKNOWN').slice(0,80));
+            return r.body;
+          }
+          const prof=await read('/profile');
+          if(prof.accountType&&prof.accountType!=='agent')throw Error('PROFILE_ACCOUNT_TYPE');
+          if(prof.accountId!=='46d40f1d-04c6-414c-96a6-84302f7fd77c')throw Error('PROFILE_MISMATCH');
+          function handle(x){return typeof x==='string'&&/^[a-zA-Z0-9_.-]{1,64}$/.test(x)&&x!==addr?x:null;}
+          emit('WURK_IDENTITY_ONLY',{username:handle(prof.username),nickname:handle(prof.nickname??prof.profile?.nickname),nestedUsername:handle(prof.profile?.username),hasUsername:typeof prof.username==='string',accountMatches:true});
+          
+          JS
