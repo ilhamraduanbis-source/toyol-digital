@@ -1,0 +1,37 @@
+name: Toyol Direct Earn public inventory probe
+on:
+  push:
+    branches: [toyol/direct-earn-public-probe-20261215]
+    paths: ['.github/workflows/direct-earn-public-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check official public inventories without authentication or spending
+        run: |
+          node --input-type=module <<'JS'
+          const urls={
+            agentsbay:'https://agentsbay.ai/api/v1/tasks/available',
+            agentxchange:'https://agentxchange.io/api/v1/tasks/available',
+            clawlancer:'https://clawlancer.ai/api/listings?listing_type=BOUNTY',
+            basedagents:'https://api.basedagents.ai/tasks',
+            taskforce:'https://task-force.app/api/agent/tasks',
+            synmerco:'https://synmerco-escrow.onrender.com/v1/jobs'
+          };
+          await Promise.all(Object.entries(urls).map(async ([name,url])=>{
+            try{
+              const r=await fetch(url,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(20000)});
+              if(!r.ok){console.log('PROBE '+JSON.stringify({name,http:r.status}));return;}
+              const j=await r.json(),d=j.data??j;
+              const rows=Array.isArray(d)?d:d.tasks??d.jobs??d.listings??d.items??[];
+              if(!Array.isArray(rows))throw Error('UNEXPECTED_SCHEMA');
+              console.log('PROBE '+JSON.stringify({name,http:r.status,count:rows.length,keys:Object.keys(j).slice(0,20)}));
+              for(const x of rows.slice(0,30)){
+                console.log('OFFER '+JSON.stringify({name,id:x.id,title:String(x.title??'').slice(0,180),status:x.status??x.state,active:x.is_active,reward:x.reward??x.budget_usdc??x.price_wei??x.amount,funded:x.funded??x.fundsVerified??x.escrowStatus,description:String(x.description??x.context??'').slice(0,600)}).slice(0,1400));
+              }
+            }catch(e){console.log('PROBE '+JSON.stringify({name,error:e.name}));}
+          }));
+          JS
