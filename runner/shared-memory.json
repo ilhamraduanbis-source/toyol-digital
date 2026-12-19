@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "go-hybrid-4488",
-      "runId": 50252200955,
-      "attempt": 1,
-      "completedAt": "2026-12-18T07:56:03Z",
-      "sourceCommit": "7c8c1b6c6cb3b0cf6860261cd4f7f70054d95dd5",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "wurk-markdown-sales",
       "runId": 50253738529,
       "attempt": 1,
@@ -1439,6 +1427,20 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 50431565218,
+      "attempt": 1,
+      "completedAt": "2026-12-19T02:26:13Z",
+      "sourceCommit": "ec1e856cec597482cf440295e0cb410b737deb16",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
