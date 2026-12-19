@@ -1,88 +1,88 @@
 {
   "version": 1,
   "source": "Qwen CPU model; non-executable advisory plan",
-  "lastRunId": "50525731250",
-  "updatedAt": "2026-12-19T18:51:14.575Z",
+  "lastRunId": "50548216545",
+  "updatedAt": "2026-12-19T22:35:49.719Z",
   "agents": {
     "aggregator": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "research",
-      "proposal": "To ensure a successful review of the clone without reproducing past builds, follow these steps:\n\n1. **Inspection**: Verify that there are no real free-providers' responses and native sessions before attempting any further builds.\n2. **Documentation Audit**: Only vetted shared skill evidence, give one specific next action, its proof criterion, one risk, and one stop criterion.\n\nThese actions will help maintain the integrity of the clone while adhering to the established workflow and ensuring compliance with the mission's requirements.",
-      "generatedTokens": 102,
-      "lastRunId": "50525731250",
+      "proposal": "To ensure a successful review of the clone without reproducing past builds, follow these steps:\n\n1. **Inspection**: Verify that there are no real free-providers' responses and native sessions before attempting any further builds.\n2. **Documentation Audit**: Only vetted shared skill evidence should be used for documentation audit.\n\nThis ensures that the review process adheres to established guidelines while maintaining transparency and accountability.",
+      "generatedTokens": 81,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "frantic-delivery": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next concrete next step would be to conduct a thorough inspection of the workflow to verify compliance with the requirements for delivering existing reviewed funded assignments. This involves verifying that only vetted shared skill evidence is used. Given the previous findings, this step requires additional evidence such as CSV evidence and documentation audit. A stop criterion could be achieving success in the workflow completion without any issues identified.",
-      "generatedTokens": 76,
-      "lastRunId": "50525731250",
+      "proposal": "The next concrete next step would be to conduct a thorough inspection of the workflow to verify compliance with the requirements for delivering existing reviewed funded assignments. This involves verifying that only vetted shared skill evidence is used. Given the previous findings, this step requires additional evidence such as documented workflows, audit logs, and expert reviews. A stop criterion could be reaching a successful outcome without any further verification steps.",
+      "generatedTokens": 79,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "swarmmemo-qa": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next step should involve conducting a thorough inspection of the workflow to ensure it meets the specified requirements and aligns with the intended objectives. This requires using vetted shared skill evidence from the skills list. Specifically, use only vetted shared skill evidence. Additionally, this next action should include proof criteria such as ensuring the workflow is fully functional and aligned with the designated objectives. A risk assessment should also be conducted to identify potential issues that could arise during the inspection process. Once these steps are taken, proceed with the inspection and gather evidence to support the decision. The final stop criterion should be achieving successful workflow execution and alignment with the objectives.",
+      "proposal": "The proposed next step involves conducting a thorough inspection of the workflow to ensure it meets the specified requirements and aligns with the intended objectives. This requires using vetted shared skill evidence from the skills list. Specifically, use only vetted shared skill evidence. One specific next action could be to conduct a detailed inspection of the current workflow, identifying any gaps or areas that need improvement. This will help confirm that the current assignment is aligned with the official seat opening and ensures alignment with the intended objectives. A proof criterion might include verifying that the workflow has been thoroughly reviewed by other stakeholders or experts. A risk would be ensuring that the inspection process adheres",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "swarmmemo-data": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next step should involve conducting a thorough inspection of the workflow to ensure it has successfully completed without any errors or issues. This includes verifying the use of vetted shared skills through documented evidence such as CSV files using the Use only vetted shared skill evidence. A specific next action could be to gather and analyze the collected evidence for potential issues or areas needing improvement. \n\nA risk assessment might include identifying potential risks associated with incomplete or incorrect workflow execution, which could lead to delays or missed deadlines. A stop criterion could be setting a predefined deadline for completing the workflow, ensuring that no further actions beyond this point are considered valid.\n\nThis approach ensures that",
+      "proposal": "The next step involves conducting a thorough inspection of the workflow to ensure it has successfully completed without any errors or issues. This includes verifying the use of vetted shared skills through documented evidence like CSV files. A specific next action could be to conduct a detailed audit of the workflow using the documentation-audit skill. The proof criterion for this would be ensuring that all tasks have been executed correctly and there are no errors reported by the user. The risk here is that if the workflow is incomplete, it may lead to potential issues with payments or other deliverables. The stop criterion is to preserve the existing jobs until the workflow is fully verified and accepted.",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "payment-reconciliation": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "review",
-      "proposal": "To verify the correctness of the mission, ensure that the workflow completion alone does not establish delivery, acceptance, or payment. To secure this, use the following actions:\n1. Check for workflow completion.\n2. Ensure no new contracts or payments are accepted.\n\nTo verify security, maintain existing jobs by using the `CHECK_OWN_MISSION_AND_SHARED_OPPORTUNITIES` action.\nTo address acceptance risks, preserve existing jobs by using the `CHECK_OWN_MISSION_AND_SHARED_OPPORTUNITIES` action.\nTo mitigate potential issues with verification, use the `check_for_workflow_completion` action to confirm that the workflow has been successfully",
+      "proposal": "To verify and deduplicate real settlements without counting advertised prizes, follow these steps:\n\n1. **Check Workflow Completion**: Ensure that the workflow completes successfully before proceeding with any other tasks.\n\n2. **Verify Delivery, Acceptance, or Payment**: Confirm that the workflow has completed and that the deliverables have been accepted by the intended parties.\n\n**Proof Criterion**: The workflow must complete successfully before proceeding with further verification.\n\n**Risk**: There could be issues if the workflow doesn't fully validate the deliverables or if there are discrepancies between what was delivered and what was expected.\n\n**Stop Criterion**: If the workflow fails to complete or if it indicates that",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "go-hybrid-4488": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next concrete next step is to conduct a thorough inspection of the workflow steps to ensure they meet the requirements for delivery, acceptance, and payment. This includes verifying that each step has been executed correctly and that all Mileage  Use only vetted shared skill evidence. A specific next action could be to gather and validate the workflow documentation, ensuring it aligns with the established process and meets the criteria for delivery, acceptance, and payment. The proof criterion would involve reviewing the workflow documentation against the established process and verifying that all steps have been executed correctly. The risk is that if any part of the workflow is incomplete or incorrect, this could lead",
+      "proposal": "The next concrete next step is to conduct a thorough inspection of the workflow steps to ensure they meet the requirements for delivery, acceptance, and payment. This includes verifying that each step has been executed correctly and that all Mileage  Use only vetted shared skill evidence. A specific next action could be to gather and validate the CSV evidence from the documentation audit process. This will provide a comprehensive audit trail of the workflow steps, ensuring they align with the established requirements. The proof criterion would be the successful completion of the workflow steps, while the risk and stop criterion would be the verification of the workflow against the established requirements. This ensures that the current",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "wurk-markdown-sales": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next step involves conducting a thorough inspection of the workflow steps to ensure they meet the requirements outlined by the mission document. This includes verifying that each step adheres to the established procedures and that there are use-only vetted shared skill evidence. A specific next action could be to conduct a detailed audit of the current workflow, ensuring it meets the specified standards. Proof criteria would include verifying compliance with the mission document's specifications and using only vetted shared skills. A risk assessment indicates potential issues such as incomplete documentation and lack of verification of shared skills. A stop criterion would be achieving successful workflow completion without any identified issues.",
-      "generatedTokens": 124,
-      "lastRunId": "50525731250",
+      "proposal": "The next step should be to conduct a thorough inspection of the workflow steps to ensure they meet the requirements outlined by the mission document. This includes verifying that each step adheres to the established procedures and that there are no use-o-use cases that do not align with the mission document. Additionally, it is crucial to verify that there are no use-o-use cases that do not adhere to the established procedures. A specific next action could involve using vetted shared skill evidence to validate these steps against the mission document. The proof criterion would be ensuring that each step meets the established procedures, while the risk and stop criterion would be confirming that there are no",
+      "generatedTokens": 128,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "tiny-chess-training": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "plan",
-      "proposal": "The next step involves conducting a thorough inspection of the workflow steps to ensure they meet the requirements for delivery, acceptance, and payment. This requires using only vetted shared skill evidence and validating each step through verification. A stop criterion would be if the workflow completes successfully without any issues identified by the audit process.",
-      "generatedTokens": 62,
-      "lastRunId": "50525731250",
+      "proposal": "The proposed next step involves conducting a thorough inspection of the workflow steps to ensure they meet the requirements for delivery, acceptance, and payment. This requires using only vetted shared skill evidence and validating each step through verification. A stop criterion would be if the workflow was successfully completed without any issues, ensuring that the process meets the specified standards before proceeding with further actions.",
+      "generatedTokens": 73,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "multihopper": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
@@ -90,59 +90,59 @@
       "purpose": "research",
       "proposal": "The next action should be to check the mission, skills, and observed outcomes using the provided resources. This ensures the mission is met with the current purpose of the toyol-multihopper-watch.yml file. The risk is that the mission may not be fully executed due to incomplete or incorrect information. The stop criterion is that the mission is successfully completed without any issues related to the workflow or outcome.",
       "generatedTokens": 80,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "leviathan-contracts": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "research",
-      "proposal": "To complete this task, we need to check ownership verification of shared skills, documentation audit, and payment reconciliation. We should use vetted shared skill evidence from trusted third parties and preserve existing jobs. This will ensure that the current assignment meets the requirements outlined in the mission document.",
-      "generatedTokens": 56,
-      "lastRunId": "50525731250",
+      "proposal": "To identify the facts and sources required for this task, we need to focus on the following:\n\n1. **Ownership Verification**: Check if the shared skills have been verified by trusted third parties.\n2. **Documentation Audit**: Ensure that there is valid documentation available.\n3. **Payment Reconciliation**: Verify that payments are being made according to agreed-upon terms.\n\n**Next Action**: Use vetted shared skill evidence from trusted third parties and preserve existing jobs.\n\n**Proof Criterion**: The evidence must be vetted by trusted third parties.\n**Risk**: There may be issues with the quality of the shared skill evidence.\n**Stop Criterion**: Only use",
+      "generatedTokens": 128,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "titan-awards": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "research",
-      "proposal": "To identify facts and authoritative sources for the independent USD500k track with the specified criteria, follow these steps:\n\n1. **Mission Requirements Check**: Ensure the mission includes clear objectives, eligibility criteria, and any required cap Use only vetted shared skill evidence.\n\n2. **Documentation Audit**: Review the documentation audit step to ensure it covers immutable source evidence and semantic human or agent reviews remain necessary.\n\n3. **Verification of Shared Skills**: Verify that the shared skills include research, defi, valuation, data, CSV evidence, and documentation audit.\n\n4. **Review of Observations**: Review the observations to ensure they cover workflow completion alone",
+      "proposal": "To identify facts and authoritative sources for the independent USD500k track with the specified criteria, follow these steps:\n\n1. **Mission Requirements Check**: Ensure the mission includes clear objectives, eligibility criteria, and any required cap Use only vetted shared skill evidence.\n\n2. **Documentation Audit**: Review existing documentation to ensure it meets the requirements of the independent USD500k track.\n\n3. **Shared Skill Evidence**: Gather evidence from other sources that aligns with the mission and criteria.\n\n4. **Verification**: Verify the information using verified resources such as official websites, research papers, and expert opinions.\n\n5. **Next Action**:",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "atlas-mega-contracts": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "research",
-      "proposal": "To identify facts and sources required for the current assignment, follow these steps:\n\n1. Verify the value currency used in the contracts against the specified use only vetted shared Us U Use only vet Use only vetted shared skill evidence.\n2. Check the workflow completeness by ensuring it aligns with the USD5 million individual contract-value target and meets other requirements like discovery scope, deadline, capability, eligibility, and payable lots.\n3. Confirm that there are no owner spends, registrations, or bid submissions during this process.\n\nThis ensures the assignment is based on verified facts and appropriate sources, adhering to the mission objectives and constraints.",
-      "generatedTokens": 126,
-      "lastRunId": "50525731250",
+      "proposal": "To fulfill the task of identifying facts and sources required for the current assignment, follow these steps:\n\n1. **Verify the Value Currency**: Ensure that the value currency used in the contracts matches the specified use only vetted shared Us U Use only vet Use only vetted shared skill evidence.\n\n2. **Check the Shared Skill Evidence**: Confirm that the shared skill evidence is valid and relevant to the tasks at hand.\n\n**Proof Criterion**: The verification process should include checks for accuracy and relevance to the project requirements.\n\n**Risk**: There may be discrepancies between the verified value currency and the intended use only vetted shared Us U Use only vetted shared",
+      "generatedTokens": 128,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "orion-mega-contracts": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "research",
-      "proposal": "To fulfill the task of discovering civil software, data, and digital transformation procurement through official UK Find a Tender OCDS releases, follow these steps:\n\n1. **Check Latest OCDS Releases**: Utilize the latest OCDS releases from the provided list to ensure compliance with the specified criteria.\n\n2. **Verify Eligibility**: Ensure the tender OCDS release is eligible based on the mission document and any relevant regulations.\n\n3. **Currency and Scope Verification**: Confirm the currency and scope of the tender match the requirements stated in the mission document.\n\n4. **Subcontract Delivery Validation**: Verify that the tender matches the subcontracts required by the mission document",
-      "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "proposal": "To complete this task, you will need to check the latest OCDS releases for the specified purpose. This involves verifying the eligibility, currency, scope, and realistic subcontract delivery before submitting a bid. Ensure that your actions adhere to the established guidelines and avoid any unauthorized activities.",
+      "generatedTokens": 55,
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     },
     "nexus-cross-sector": {
       "model": "Qwen/Qwen2.5-0.5B-Instruct",
       "revision": "c89bee90d9f811437d9735454613c35b4a3c4dc8",
       "purpose": "learn",
-      "proposal": "To develop a comprehensive research method for the given tasks, follow these steps:\n\n1. **Define Clear Objectives**: Clearly outline what you want to achieve with each task.\n\n2. **Create a Detailed Plan**: Outline the specific skills needed for each task using vetted shared skill evidence.\n\n**Test of Competence**: After completing the research method, conduct a test of your ability to deliver the research method effectively. This could involve:\n- Creating a detailed plan based on the defined objectives.\n- Using the created plan to develop the research method.\n- Testing the effectiveness of the research method by applying it to real-world scenarios or case studies.\n\nThis",
+      "proposal": "To develop a comprehensive research method for the given tasks, follow these steps:\n\n1. **Define Clear Objectives**: Clearly outline what you want to achieve with each task.\n\n2. **Create a Detailed Plan**: Outline the specific skills needed for each task using vetted shared skill evidence.\n\n**Test of Competence**: After completing the research method, conduct a test of your ability to deliver the research method effectively. This could involve:\n- Creating a detailed plan based on the defined objectives.\n- Using the created plan to complete the research method.\n- Conducting a test to ensure that the research method meets the specified standards and requirements.\n\nThis approach",
       "generatedTokens": 128,
-      "lastRunId": "50525731250",
+      "lastRunId": "50548216545",
       "status": "MODEL_DRAFT_NO_PAYMENT_OR_EXTERNAL_AUTHORIZATION",
-      "cycles": 83
+      "cycles": 84
     }
   }
 }
