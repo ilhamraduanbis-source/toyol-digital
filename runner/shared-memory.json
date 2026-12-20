@@ -2,30 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "leviathan-contracts",
-      "runId": 50463261244,
-      "attempt": 1,
-      "completedAt": "2026-12-19T08:05:48Z",
-      "sourceCommit": "bf8b589c3ab5862c0c715957562f87c81fe2ad37",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "wurk-markdown-sales",
-      "runId": 50463575511,
-      "attempt": 1,
-      "completedAt": "2026-12-19T08:09:45Z",
-      "sourceCommit": "bf8b589c3ab5862c0c715957562f87c81fe2ad37",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "nexus-cross-sector",
       "runId": 50465300995,
       "attempt": 1,
@@ -1439,6 +1415,32 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "leviathan-contracts",
+      "runId": 50568377750,
+      "attempt": 1,
+      "completedAt": "2026-12-20T02:05:34Z",
+      "sourceCommit": "879bee28e3b22ff69a7ec163b88ca61c48a659d3",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 50568454271,
+      "attempt": 1,
+      "completedAt": "2026-12-20T02:06:18Z",
+      "sourceCommit": "879bee28e3b22ff69a7ec163b88ca61c48a659d3",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
