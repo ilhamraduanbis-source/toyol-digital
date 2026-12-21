@@ -2,42 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "orion-mega-contracts",
-      "runId": 50595441083,
-      "attempt": 1,
-      "completedAt": "2026-12-20T07:16:00Z",
-      "sourceCommit": "e3e75627377867ea020aaa28c16abb8e59f40df2",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "leviathan-contracts",
-      "runId": 50598833456,
-      "attempt": 1,
-      "completedAt": "2026-12-20T07:54:48Z",
-      "sourceCommit": "e3e75627377867ea020aaa28c16abb8e59f40df2",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "titan-awards",
-      "runId": 50599820572,
-      "attempt": 1,
-      "completedAt": "2026-12-20T08:05:45Z",
-      "sourceCommit": "e3e75627377867ea020aaa28c16abb8e59f40df2",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "multihopper",
       "runId": 50601634960,
       "attempt": 1,
@@ -1438,6 +1402,44 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "titan-awards",
+      "runId": 50713960316,
+      "attempt": 1,
+      "completedAt": "2026-12-21T02:23:54Z",
+      "sourceCommit": "de3a14594d02c1bc4fb209b2e11ee3fee8015d61",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "leviathan-contracts",
+      "runId": 50713962758,
+      "attempt": 1,
+      "completedAt": "2026-12-21T02:23:54Z",
+      "sourceCommit": "de3a14594d02c1bc4fb209b2e11ee3fee8015d61",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 50713998345,
+      "attempt": 1,
+      "completedAt": "2026-12-21T02:24:16Z",
+      "sourceCommit": "de3a14594d02c1bc4fb209b2e11ee3fee8015d61",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
