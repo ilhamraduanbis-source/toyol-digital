@@ -2,30 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "payment-reconciliation",
-      "runId": 51270146219,
-      "attempt": 1,
-      "completedAt": "2026-12-23T06:52:56Z",
-      "sourceCommit": "892127718849d8adae8fc523c304c318e7f5ee30",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "frantic-delivery",
-      "runId": 51273452675,
-      "attempt": 1,
-      "completedAt": "2026-12-23T07:12:18Z",
-      "sourceCommit": "892127718849d8adae8fc523c304c318e7f5ee30",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "nexus-cross-sector",
       "runId": 51274757313,
       "attempt": 1,
@@ -1440,6 +1416,32 @@
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
       ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 51501504312,
+      "attempt": 1,
+      "completedAt": "2026-12-24T03:34:15Z",
+      "sourceCommit": "7c14944d8d12ecbbec99dac0a1767732cad4ed11",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "go-hybrid-4488",
+      "runId": 51501567604,
+      "attempt": 1,
+      "completedAt": "2026-12-24T03:34:40Z",
+      "sourceCommit": "7c14944d8d12ecbbec99dac0a1767732cad4ed11",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
