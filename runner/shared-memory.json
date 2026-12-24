@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "titan-awards",
-      "runId": 51269449351,
-      "attempt": 1,
-      "completedAt": "2026-12-23T06:48:40Z",
-      "sourceCommit": "892127718849d8adae8fc523c304c318e7f5ee30",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "payment-reconciliation",
       "runId": 51270146219,
       "attempt": 1,
@@ -1438,6 +1426,20 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 51501130091,
+      "attempt": 1,
+      "completedAt": "2026-12-24T03:31:42Z",
+      "sourceCommit": "8bfbc5c0c19a2b49d50286b47abfd458c4fad960",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
