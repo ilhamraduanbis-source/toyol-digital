@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "nexus-cross-sector",
-      "runId": 51519163024,
-      "attempt": 1,
-      "completedAt": "2026-12-24T05:36:59Z",
-      "sourceCommit": "c66c9c08df5550b8e94ccf8c0b1b244f929b2925",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "leviathan-contracts",
       "runId": 51522190528,
       "attempt": 1,
@@ -1442,6 +1430,20 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 51715437265,
+      "attempt": 1,
+      "completedAt": "2026-12-25T03:15:12Z",
+      "sourceCommit": "a1eb2bd930a3833236be1864afe385b5338f6c4d",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
