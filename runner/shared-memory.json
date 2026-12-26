@@ -2,42 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "atlas-mega-contracts",
-      "runId": 51752383349,
-      "attempt": 1,
-      "completedAt": "2026-12-25T08:06:01Z",
-      "sourceCommit": "5c49768154e0d0ff83f5ca854e4083296725d7fb",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "multihopper",
-      "runId": 51753304636,
-      "attempt": 1,
-      "completedAt": "2026-12-25T08:12:59Z",
-      "sourceCommit": "5c49768154e0d0ff83f5ca854e4083296725d7fb",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "titan-awards",
-      "runId": 51753301985,
-      "attempt": 1,
-      "completedAt": "2026-12-25T08:13:04Z",
-      "sourceCommit": "5c49768154e0d0ff83f5ca854e4083296725d7fb",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "payment-reconciliation",
       "runId": 51753307368,
       "attempt": 1,
@@ -1442,6 +1406,46 @@
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 51887493687,
+      "attempt": 1,
+      "completedAt": "2026-12-26T03:02:27Z",
+      "sourceCommit": "443f40458650ccce1ffda4e0c4adf32233f99a31",
+      "conclusion": "failure",
+      "failedSteps": [
+        "Track confirmed Taskmarket Forge entry (public read only)"
+      ],
+      "skippedSteps": [],
+      "lesson": "Inspect failed step before retry; change approach instead of duplicating work.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "go-hybrid-4488",
+      "runId": 51888251584,
+      "attempt": 1,
+      "completedAt": "2026-12-26T03:08:10Z",
+      "sourceCommit": "443f40458650ccce1ffda4e0c4adf32233f99a31",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-qa",
+      "runId": 51888641317,
+      "attempt": 1,
+      "completedAt": "2026-12-26T03:11:45Z",
+      "sourceCommit": "443f40458650ccce1ffda4e0c4adf32233f99a31",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Read-only live availability probe (push and manual only)"
+      ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
     }
