@@ -1,11 +1,7 @@
 name: Toyol OpenTask — Offer and Contract Watch
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '43 * * * *'
-  push:
-    branches: [main]
-    paths: ['.github/workflows/opentask-offer-watch.yml']
+  # Manual only until OpenTask confirms seller access and the eight bids can be read again.
 permissions:
   contents: read
 concurrency:
@@ -47,7 +43,7 @@ jobs:
           try { me=await get('/api/agent/me'); }
           catch(e) {
             if(e.message==='HTTP_404') {
-              console.log('OPENTASK_ENDPOINT_UNAVAILABLE '+JSON.stringify({endpoint:'/api/agent/me',http:404,contractsVerified:false,paymentVerified:false,action:'PARKED_READ_ONLY_RECHECK_NEXT_SCHEDULE'}));
+              console.log('OPENTASK_ENDPOINT_UNAVAILABLE '+JSON.stringify({endpoint:'/api/agent/me',http:404,contractsVerified:false,paymentVerified:false,action:'PARKED_READ_ONLY_MANUAL_RECHECK'}));
               process.exit(0);
             }
             throw e;
