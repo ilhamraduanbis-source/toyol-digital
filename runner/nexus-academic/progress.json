@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_module": "M01",
+  "next_module": "M02",
   "sessions": [
     {
       "run_id": "43806074283",
@@ -37304,6 +37304,29 @@
             "full_text_reviewed": false
           }
         ]
+      },
+      "transfer_test_pass": true,
+      "stam": null,
+      "publication_anchor": null
+    },
+    {
+      "run_id": "52520282849",
+      "at": "2026-12-29T12:26:47.355017+00:00",
+      "module": "M01",
+      "title": "Reka bentuk dan penjajaran kajian",
+      "round": 11,
+      "status": "REFERENCE_PRACTICE_COMPLETED",
+      "fixture_pass": true,
+      "sources_reachable": 1,
+      "sources_total": 2,
+      "mastery_verified": false,
+      "literature": {
+        "query": "research design philosophy Islamic studies",
+        "source": "https://api.crossref.org/works?query.bibliographic=research+design+philosophy+Islamic+studies&rows=5&filter=type%3Ajournal-article&select=DOI%2Ctitle%2Cauthor%2Cpublished%2CURL%2Ctype",
+        "status": "UNAVAILABLE",
+        "error": "TimeoutError",
+        "records": [],
+        "abstract_checks": []
       },
       "transfer_test_pass": true,
       "stam": null,
