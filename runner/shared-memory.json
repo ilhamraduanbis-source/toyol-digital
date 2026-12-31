@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "titan-awards",
-      "runId": 52796251339,
-      "attempt": 1,
-      "completedAt": "2026-12-30T16:53:25Z",
-      "sourceCommit": "a3dbf3ac8199fef9483e7716846f5cf52b0b6c67",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "multihopper",
       "runId": 52801018426,
       "attempt": 1,
@@ -1439,6 +1427,18 @@
       "attempt": 1,
       "completedAt": "2026-12-31T18:41:36Z",
       "sourceCommit": "61680f71d3f745cff1c2b67f1bfbcbfabbff77fe",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "titan-awards",
+      "runId": 53019762894,
+      "attempt": 1,
+      "completedAt": "2026-12-31T18:47:41Z",
+      "sourceCommit": "3f5de7ceb812cfe65f1b3aaa7ae856fcfe1e73c9",
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
