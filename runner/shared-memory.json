@@ -2,30 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "multihopper",
-      "runId": 52678570895,
-      "attempt": 1,
-      "completedAt": "2026-12-30T04:24:10Z",
-      "sourceCommit": "1f429e6bc1d22662185f25ae7a9669207fae3975",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "payment-reconciliation",
-      "runId": 52678573393,
-      "attempt": 1,
-      "completedAt": "2026-12-30T04:24:27Z",
-      "sourceCommit": "1f429e6bc1d22662185f25ae7a9669207fae3975",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "titan-awards",
       "runId": 52679663254,
       "attempt": 1,
@@ -1434,6 +1410,30 @@
       "runId": 52887643466,
       "attempt": 1,
       "completedAt": "2026-12-31T02:37:25Z",
+      "sourceCommit": "00fce503ef113fd2270cb525806f42deee5cf80c",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 52887688435,
+      "attempt": 1,
+      "completedAt": "2026-12-31T02:37:59Z",
+      "sourceCommit": "00fce503ef113fd2270cb525806f42deee5cf80c",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 52887763130,
+      "attempt": 1,
+      "completedAt": "2026-12-31T02:38:35Z",
       "sourceCommit": "00fce503ef113fd2270cb525806f42deee5cf80c",
       "conclusion": "success",
       "failedSteps": [],
