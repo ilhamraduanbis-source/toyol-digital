@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "orion-mega-contracts",
-      "runId": 52688475913,
-      "attempt": 1,
-      "completedAt": "2026-12-30T05:40:13Z",
-      "sourceCommit": "e4971b807322957e2b482ffb72600404a1cfb722",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "multihopper",
       "runId": 52690424139,
       "attempt": 1,
@@ -1439,6 +1427,20 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 52896325701,
+      "attempt": 1,
+      "completedAt": "2026-12-31T03:46:55Z",
+      "sourceCommit": "74e42532d7bf2ecdc06d62b857a48a3b5b507603",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
