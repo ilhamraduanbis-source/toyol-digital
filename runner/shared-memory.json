@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "leviathan-contracts",
-      "runId": 52747878150,
-      "attempt": 1,
-      "completedAt": "2026-12-30T12:15:24Z",
-      "sourceCommit": "baa0d8236cafe3e2e816c8000dac9bd63a22b30c",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "titan-awards",
       "runId": 52748305255,
       "attempt": 1,
@@ -1439,6 +1427,18 @@
       "attempt": 1,
       "completedAt": "2026-12-31T10:45:54Z",
       "sourceCommit": "97bc015f0d4d7ce536cf3cf1e7601c82f2f3b835",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 52950610498,
+      "attempt": 1,
+      "completedAt": "2026-12-31T10:46:43Z",
+      "sourceCommit": "225def4d98b6427090737e46a0f3ede3d60959cb",
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
