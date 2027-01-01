@@ -2,30 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "wurk-markdown-sales",
-      "runId": 52845135812,
-      "attempt": 1,
-      "completedAt": "2026-12-30T21:38:31Z",
-      "sourceCommit": "5b80872508fcfc20d44740cb26409c4f9b0fb133",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
-      "worker": "multihopper",
-      "runId": 52847487262,
-      "attempt": 1,
-      "completedAt": "2026-12-30T21:52:57Z",
-      "sourceCommit": "5b80872508fcfc20d44740cb26409c4f9b0fb133",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "go-hybrid-4488",
       "runId": 52848120472,
       "attempt": 1,
@@ -1439,6 +1415,30 @@
       "attempt": 1,
       "completedAt": "2027-01-01T00:28:19Z",
       "sourceCommit": "56bfc26138498550edbd5895a9b1dfa2cff15f42",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "payment-reconciliation",
+      "runId": 53062361807,
+      "attempt": 1,
+      "completedAt": "2027-01-01T00:29:30Z",
+      "sourceCommit": "ae7a05228a36977c050cb31cb8c3f11b6c4bb88b",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "atlas-mega-contracts",
+      "runId": 53063317779,
+      "attempt": 1,
+      "completedAt": "2027-01-01T00:37:22Z",
+      "sourceCommit": "ae7a05228a36977c050cb31cb8c3f11b6c4bb88b",
       "conclusion": "success",
       "failedSteps": [],
       "skippedSteps": [],
