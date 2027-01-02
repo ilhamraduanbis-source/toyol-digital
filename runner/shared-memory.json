@@ -2,18 +2,6 @@
   "version": 1,
   "observations": [
     {
-      "worker": "go-hybrid-4488",
-      "runId": 53074929699,
-      "attempt": 1,
-      "completedAt": "2027-01-01T02:19:17Z",
-      "sourceCommit": "2da1bd70d50c98015f4cd82142123f72dcbf3f35",
-      "conclusion": "success",
-      "failedSteps": [],
-      "skippedSteps": [],
-      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
-      "incomeInferred": false
-    },
-    {
       "worker": "nexus-cross-sector",
       "runId": 53074927707,
       "attempt": 1,
@@ -1443,6 +1431,20 @@
       "failedSteps": [],
       "skippedSteps": [
         "Read-only live availability probe (push and manual only)"
+      ],
+      "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
+      "incomeInferred": false
+    },
+    {
+      "worker": "swarmmemo-data",
+      "runId": 53242902286,
+      "attempt": 1,
+      "completedAt": "2027-01-02T03:35:59Z",
+      "sourceCommit": "8928ab3806d139e1c6c5728e699667580c367e8e",
+      "conclusion": "success",
+      "failedSteps": [],
+      "skippedSteps": [
+        "Prepare actual data and notary evidence on code change (no claim)"
       ],
       "lesson": "Workflow completion alone does not establish delivery, acceptance, or payment.",
       "incomeInferred": false
